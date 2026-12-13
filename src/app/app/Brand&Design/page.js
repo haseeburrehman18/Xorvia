@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import React, { useState } from "react";
+import Image from "next/image";
 import { RiDownloadLine, RiRefreshLine } from "react-icons/ri";
 import { IoCheckmarkCircle } from "react-icons/io5";
 import { RiLeafLine } from "react-icons/ri";
@@ -33,7 +34,7 @@ const voiceIcons = [
 
 function BrandPage({ startup, reload, user }) {
   const brand = startup.brand;
-  const canGenerateLogo = user?.features?.logoGeneration === true;
+  const canGenerateLogo = user?.plan && user.plan !== "FREE";
   const options = brand?.nameOptions || [];
   const [selected, setSelected] = useState(brand?.selectedName || options[0]?.name);
   const [busy, setBusy] = useState("");
@@ -51,14 +52,23 @@ function BrandPage({ startup, reload, user }) {
   async function regenerate(label) {
     if (label === "logo" && !canGenerateLogo) return;
     setBusy(label);
-    const result = await generateStartup(startup.id, "brand");
-    setBusy("");
-    if (!result.success) {
-      toast.error(result.message || "Could not regenerate the brand");
-      return;
+    try {
+      if (label === "logo") {
+        await api.post(`/startups/${startup.id}/brand/logo/generate`);
+      } else {
+        const result = await generateStartup(startup.id, "brand");
+        if (!result.success) {
+          toast.error(result.message || "Could not regenerate the brand");
+          return;
+        }
+      }
+      await reload();
+      toast.success(label === "logo" ? "Logo generated" : "Brand updated");
+    } catch (error) {
+      toast.error(apiMessage(error, "Could not regenerate the brand"));
+    } finally {
+      setBusy("");
     }
-    await reload();
-    toast.success("Brand updated");
   }
 
   function downloadKit() {
@@ -75,7 +85,7 @@ function BrandPage({ startup, reload, user }) {
       `Dark: ${brand.colorDark || ""}`,
       `Light: ${brand.colorLight || ""}`,
       `Voice: ${(brand.voiceTags || []).join(", ")}`,
-      ...(canGenerateLogo ? [
+      ...(brand.logoLightUrl || brand.logoDarkUrl ? [
         `Light logo: ${brand.logoLightUrl || ""}`,
         `Dark logo: ${brand.logoDarkUrl || ""}`,
       ] : []),
@@ -112,9 +122,9 @@ function BrandPage({ startup, reload, user }) {
   }));
 
   return (
-    <div className="min-h-screen w-full bg-gray-50 p-5 sm:p-8 ">
-      <div className="flex justify-end items-center mb-8 flex-wrap">
-        <div className="flex md:block justify-end items-end mt-7 sm:mt-0 w-full md:w-auto  ">
+    <div className="w-full bg-gray-50 p-5 sm:p-8 ">
+      <div className="mb-6 flex flex-wrap items-center justify-end">
+        <div className="flex w-full items-end justify-end md:block md:w-auto">
           <button type="button" onClick={downloadKit} className="cursor-pointer  bg-linear-to-r p-4 gap-3 from-teal-500 to-cyan-500 rounded-2xl font-semibold text-white flex justify-center items-center">
             <RiDownloadLine />
             Download Brand kit
@@ -164,13 +174,72 @@ function BrandPage({ startup, reload, user }) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          {canGenerateLogo ? (
-            <p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-600">
-              Logo generation is included in your plan. This module is planned and isn’t available yet.
-            </p>
+          {!brand ? (
+            <div className="rounded-xl bg-slate-50 p-5">
+              <p className="text-sm text-slate-600">
+                Generate your brand identity before creating its logo.
+              </p>
+              <button
+                type="button"
+                disabled={Boolean(busy)}
+                onClick={() => regenerate("brand")}
+                className="mt-4 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              >
+                {busy === "brand" ? "Generating brand..." : "Generate brand identity"}
+              </button>
+            </div>
+          ) : canGenerateLogo ? (
+            <div className="space-y-5">
+              <p className="text-sm text-slate-600">
+                Generate a custom AI logo based on your startup and brand palette.
+              </p>
+              {brand.logoLightUrl || brand.logoDarkUrl ? (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-xl bg-white p-5 text-center shadow-sm">
+                    <Image
+                      src={brand.logoLightUrl || brand.logoDarkUrl}
+                      alt={`${selected || startup.name} logo on a light background`}
+                      width={160}
+                      height={160}
+                      unoptimized
+                      className="mx-auto h-40 w-40 object-contain"
+                    />
+                    <p className="mt-2 text-sm font-medium text-slate-600">Light preview</p>
+                  </div>
+                  <div className="rounded-xl bg-slate-900 p-5 text-center shadow-sm">
+                    <Image
+                      src={brand.logoDarkUrl || brand.logoLightUrl}
+                      alt={`${selected || startup.name} logo on a dark background`}
+                      width={160}
+                      height={160}
+                      unoptimized
+                      className="mx-auto h-40 w-40 object-contain"
+                    />
+                    <p className="mt-2 text-sm font-medium text-slate-300">Dark preview</p>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl bg-slate-50 p-8 text-center text-sm text-slate-500">
+                  Your generated logo will appear here.
+                </div>
+              )}
+              <button
+                type="button"
+                disabled={Boolean(busy)}
+                onClick={() => regenerate("logo")}
+                className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <RiRefreshLine />
+                {busy === "logo"
+                  ? "Generating logo..."
+                  : brand.logoLightUrl || brand.logoDarkUrl
+                    ? "Regenerate logo"
+                    : "Generate AI logo"}
+              </button>
+            </div>
           ) : (
             <div className="rounded-xl bg-teal-50 p-5">
-              <p className="text-sm text-slate-700">Logo generation is available on Plus and Pro plans.</p>
+              <p className="text-sm text-slate-700">Logo generation is available on Starter and Pro plans.</p>
               <Link href="/app/Subscription" className="mt-3 inline-flex rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">
                 Upgrade to unlock
               </Link>
@@ -267,10 +336,13 @@ function BrandPage({ startup, reload, user }) {
           {BrandApp.map((item, idx) => (
             <div key={idx} className="p-6 bg-gray-50 rounded-xl ">
               <div className="aspect-video rounded-lg bg-white shadow-md flex justify-center items-center mb-4">
-                <img
-                  className="w-full h-full object-cover rounded-lg"
+                <Image
+                  className="h-full w-full rounded-lg object-cover"
                   src={item.img}
-                ></img>
+                  alt={item.title}
+                  width={640}
+                  height={360}
+                />
               </div>
 
               <h3 className="font-bold text-gray-900 mb-1">{item.title}</h3>
@@ -286,7 +358,14 @@ function BrandPage({ startup, reload, user }) {
 export default function Page() {
   return (
     <StartupGate>
-      {({ startup, reload, user }) => <BrandPage startup={startup} reload={reload} user={user} />}
+      {({ startup, reload, user }) => (
+        <BrandPage
+          key={startup.brand?.id || "no-brand"}
+          startup={startup}
+          reload={reload}
+          user={user}
+        />
+      )}
     </StartupGate>
   );
 }

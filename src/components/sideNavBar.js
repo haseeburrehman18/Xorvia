@@ -36,18 +36,20 @@ const secondary = [
 
 function SideNavBar({ setnavOpen, nav }) {
   const path = usePathname();
+  const expanded = nav === null ? true : nav;
+  const mobileOpen = nav === true;
 
   function closeOnMobile() {
     if (window.innerWidth < 1024) setnavOpen(false);
   }
 
   function itemClass(active) {
-    return `flex h-11 items-center gap-3 rounded-xl mx-2 px-3 text-sm font-semibold transition-colors ${
-      nav ? "" : "lg:justify-center lg:px-0"
+    return `mx-2 flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
+      expanded ? "" : "lg:justify-center lg:px-0"
     } ${
       active
-        ? "bg-linear-to-r from-[#15ccbd] to-[#17b7d0] text-white"
-        : "text-gray-600 hover:bg-linear-to-r hover:from-[#15ccbd] hover:to-[#17b7d0] hover:text-white"
+        ? "bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300"
+        : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
     }`;
   }
 
@@ -63,37 +65,35 @@ function SideNavBar({ setnavOpen, nav }) {
         className={itemClass(active)}
       >
         <Icon className="size-5 shrink-0" />
-        {nav && <span className="truncate">{item.label}</span>}
+        {expanded && <span className="truncate">{item.label}</span>}
       </Link>
     );
   }
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-50 flex h-screen flex-col border-r border-gray-200 bg-white transition-all duration-300 dark:border-gray-700 dark:bg-gray-800 lg:sticky lg:top-0 lg:z-30 ${
-        nav
-          ? "w-64 translate-x-0"
-          : "w-64 -translate-x-full lg:w-[4.5rem] lg:translate-x-0"
-      }`}
+      className={`fixed inset-y-0 left-0 z-50 flex h-screen flex-col border-r border-slate-200 bg-white transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-0 lg:z-30 ${
+        expanded ? "w-64" : "w-[4.5rem]"
+      } ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
     >
       <div
-        className={`flex h-[4.5rem] shrink-0 items-center border-b border-gray-200 dark:border-gray-700 ${
-          nav ? "justify-between px-4" : "justify-center"
+        className={`flex h-16 shrink-0 items-center border-b border-slate-200 dark:border-slate-800 ${
+          expanded ? "justify-between px-4" : "justify-center"
         }`}
       >
-        {nav ? (
+        {expanded ? (
           <>
             <Link
               href="/app/Overview"
               onClick={closeOnMobile}
-              className="bg-linear-to-r from-[#15ccbd] to-[#17b7d0] bg-clip-text text-2xl font-bold text-transparent"
+              className="bg-linear-to-r from-teal-500 to-cyan-500 bg-clip-text text-2xl font-bold tracking-tight text-transparent"
             >
               Xorvia
             </Link>
             <button
               type="button"
               aria-label="Collapse sidebar"
-              className="text-black dark:text-white"
+              className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
               onClick={() => setnavOpen(false)}
             >
               <RiMenuFoldLine className="size-5" />
@@ -103,7 +103,7 @@ function SideNavBar({ setnavOpen, nav }) {
           <button
             type="button"
             aria-label="Expand sidebar"
-            className="text-black dark:text-white"
+            className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             onClick={() => setnavOpen(true)}
           >
             <RiMenuFold2Line className="size-5" />
@@ -113,7 +113,7 @@ function SideNavBar({ setnavOpen, nav }) {
 
       <nav className="flex flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden py-3">
         {items.map(renderLink)}
-        <div className="mx-4 my-2 h-px shrink-0 bg-gray-200" />
+        <div className="mx-4 my-2 h-px shrink-0 bg-slate-200 dark:bg-slate-800" />
         {secondary.map(renderLink)}
       </nav>
     </aside>

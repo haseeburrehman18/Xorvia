@@ -1,7 +1,7 @@
 
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 import { GoPerson } from 'react-icons/go'
@@ -21,77 +21,45 @@ export default function SettingContent() {
   const router = useRouter()
   const search = useSearchParams()
 
-  const requested = TAB_KEYS.indexOf(
-    search.get('tab') || 'profile'
-  )
-
-  const [tab, setTab] = useState([
+  const requested = TAB_KEYS.indexOf(search.get('tab') || 'profile')
+  const activeTab = requested < 0 ? 0 : requested
+  const tabs = [
     {
       icon: <GoPerson />,
       text: 'Profile',
-      active: requested <= 0,
       comp: <Settingprofile />
     },
     {
       icon: <HiOutlineBuildingOffice2 />,
       text: 'Startup Details',
-      active: requested === 1,
       comp: <Settingstartupdetails />
     },
     {
       icon: <BiWallet />,
       text: 'Billing',
-      active: requested === 2,
       comp: <Settingbilling />
     },
     {
       icon: <MdOutlineSettings />,
       text: 'Account',
-      active: requested === 3,
       comp: <Settingaccount />
     }
-  ])
-
-  useEffect(() => {
-    const index = TAB_KEYS.indexOf(
-      search.get('tab') || ''
-    )
-
-    if (index < 0) return
-
-    setTab((current) =>
-      current.map((item, id) => ({
-        ...item,
-        active: id === index
-      }))
-    )
-  }, [search])
+  ]
 
   return (
-    <div className="p-5 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div>
 
         {/* Settings Tabs */}
         <div className="grid grid-cols-4 border-t border-gray-200 border-b bg-white text-xs sm:text-sm rounded-t-2xl overflow-hidden">
 
-          {tab.map((item, idx) => (
+          {tabs.map((item, idx) => (
             <button
               key={item.text}
               type="button"
-              onClick={() => {
-                setTab((current) =>
-                  current.map((it, id) => ({
-                    ...it,
-                    active: id === idx
-                  }))
-                )
-
-                router.replace(
-                  `/app/setting?tab=${TAB_KEYS[idx]}`
-                )
-              }}
+              onClick={() => router.replace(`/app/setting?tab=${TAB_KEYS[idx]}`)}
               className={`p-3 flex items-center justify-center border-b-2 ${
-                item.active
+                activeTab === idx
                   ? 'border-[#1E9C90] text-[#179689] bg-[#F0FDFA]'
                   : 'text-[#4B5C70] border-0'
               } font-bold gap-2`}
@@ -109,8 +77,8 @@ export default function SettingContent() {
         </div>
 
         {/* Active Tab Content */}
-        {tab.map((item) =>
-          item.active ? (
+        {tabs.map((item, idx) =>
+        activeTab === idx ? (
             <div key={item.text}>
               {item.comp}
             </div>

@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { FaAngleRight, FaAngleDown } from "react-icons/fa6";
 import { TiThMenu } from "react-icons/ti";
 import {
@@ -43,37 +44,42 @@ function TopNavbar({ tooglenav }) {
   }
 
   const pathname = usePathname();
-  const segment = pathname.split("/").filter(Boolean);
-  const formattedSegement = segment.map(
-    (seg) => seg.charAt(0).toUpperCase() + seg.slice(1),
-  );
-  const pageTitle =
-    formattedSegement[formattedSegement.length - 1] || "Dashboard";
+  const labels = {
+    Overview: "Overview",
+    IdeaValidation: "Idea validation",
+    Businessplan: "Business plan",
+    "Brand&Design": "Brand & design",
+    Financials: "Financials",
+    Website: "Website",
+    Marketing: "Marketing",
+    LaunchPlan: "Launch plan",
+    "Growth&Scaling": "Growth & scaling",
+    Subscription: "Subscription",
+    setting: "Settings",
+  };
+  const segments = pathname.split("/").filter((part) => part && part !== "app");
+  const pageTitle = labels[segments[segments.length - 1]] || "Dashboard";
 
   return (
-    <header className="sticky top-0 z-30 flex h-[4.5rem] shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 md:px-6 dark:border-gray-700 dark:bg-gray-800">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur md:px-7 dark:border-slate-800 dark:bg-slate-900/95">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           aria-label="Toggle sidebar"
           onClick={tooglenav}
-          className="text-xl text-gray-700 lg:hidden dark:text-gray-200"
+          className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
         >
           <TiThMenu />
         </button>
         <div className="min-w-0">
-          <div className="flex items-center gap-1 truncate text-[11px] text-gray-400">
-            <Link href="/app/Overview" className="hover:text-gray-600">
-              Home
+          <div className="flex items-center gap-2 truncate text-xs text-slate-500 dark:text-slate-400">
+            <Link href="/app/Overview" className="hover:text-slate-800 dark:hover:text-white">
+              Workspace
             </Link>
-            {formattedSegement.map((item) => (
-              <React.Fragment key={item}>
-                <FaAngleRight className="shrink-0" />
-                <span className="truncate">{item}</span>
-              </React.Fragment>
-            ))}
+            <FaAngleRight className="shrink-0 text-[10px]" />
+            <span className="truncate">{pageTitle}</span>
           </div>
-          <h1 className="truncate text-lg font-bold text-black md:text-2xl dark:text-gray-100">
+          <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900 md:text-xl dark:text-white">
             {pageTitle}
           </h1>
         </div>
@@ -81,18 +87,25 @@ function TopNavbar({ tooglenav }) {
 
       <DropdownMenu>
         <DropdownMenuTrigger className="flex items-center gap-2 rounded-full outline-none">
-          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-blue-50 font-sans text-sm text-blue-700">
+          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-teal-50 font-sans text-sm font-semibold text-teal-700 ring-1 ring-teal-100 dark:bg-teal-500/15 dark:text-teal-300 dark:ring-teal-500/20">
             {avatar ? (
-              <img src={avatar} alt="" className="h-full w-full object-cover" />
+              <Image
+                src={avatar}
+                alt=""
+                width={40}
+                height={40}
+                unoptimized
+                className="h-full w-full object-cover"
+              />
             ) : (
               initials || <FaUser />
             )}
           </span>
-          <FaAngleDown className="text-gray-600" />
+          <FaAngleDown className="text-slate-500 dark:text-slate-400" />
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="mt-2 w-44 bg-white dark:bg-neutral-900"
+          className="mt-2 w-48 border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >
           <DropdownMenuLabel className="max-w-40 truncate capitalize">
             {user?.name || "Account"}

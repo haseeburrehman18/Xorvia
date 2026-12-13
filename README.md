@@ -16,6 +16,10 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+Set `NEXT_PUBLIC_BACKEND_URL` to the NestJS API URL in `.env.local`. Google sign-in is initiated by the backend, so the frontend does not need a Google Client ID or Client Secret. Configure `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, and `FRONTEND_URL` in the backend `.env`; register the exact redirect URI in your Google OAuth Web application client.
+
+Dark mode is available in **Settings → Account → Appearance** and is saved for the whole app.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

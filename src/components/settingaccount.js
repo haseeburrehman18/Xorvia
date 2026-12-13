@@ -3,8 +3,10 @@ import React, { useState } from "react";
 import { Label } from "@radix-ui/react-label";
 import { Input } from "@/components/ui/input";
 import { BiLogOut } from "react-icons/bi";
+import { IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
+import { useTheme } from "next-themes";
 import { api } from "../lib/api";
 import {
   apiMessage,
@@ -19,6 +21,7 @@ import {
 } from "../lib/clientActions";
 
 function Settingaccount() {
+  const { resolvedTheme, setTheme } = useTheme();
   const currency = useCurrency();
   const [notes, setNotes] = useState(readNotifications);
   const [form, setForm] = useState({
@@ -140,8 +143,30 @@ function Settingaccount() {
                 </button>
               </div>
               <div className="mt-6">
+                <h1 className="mb-3 font-bold">Appearance</h1>
+                <div className="flex items-center justify-between rounded-2xl bg-[#f4f7fa] p-4 dark:bg-slate-800">
+                  <div className="flex items-center gap-3">
+                    {resolvedTheme === "dark" ? <IoMoonOutline /> : <IoSunnyOutline />}
+                    <div>
+                      <h2 className="font-bold">Dark mode</h2>
+                      <p className="text-sm text-gray-500">
+                        Use the same appearance across your workspace
+                      </p>
+                    </div>
+                  </div>
+                  <Switch
+                    checked={resolvedTheme === "dark"}
+                    disabled={!resolvedTheme}
+                    onCheckedChange={(enabled) =>
+                      setTheme(enabled ? "dark" : "light")
+                    }
+                    aria-label="Toggle dark mode"
+                  />
+                </div>
+              </div>
+              <div className="mt-6">
                 <h1 className="font-bold mb-3">Display Currency</h1>
-                <div className="rounded-2xl bg-[#f4f7fa] p-4">
+                <div className="rounded-2xl bg-[#f4f7fa] p-4 dark:bg-slate-800">
                   <label htmlFor="display-currency" className="font-semibold">
                     Currency for financial amounts
                   </label>
@@ -164,7 +189,7 @@ function Settingaccount() {
               </div>
               <div className="mt-6">
                 <h1 className="font-bold mb-3">Notifications</h1>
-                <div className="rounded-2xl bg-[#f4f7fa] p-4 flex justify-between items-center">
+                <div className="flex items-center justify-between rounded-2xl bg-[#f4f7fa] p-4 dark:bg-slate-800">
                   <div>
                     <h1 className="font-bold">Email notifications</h1>
                     <p className="text-sm font-semibold text-gray-400">
@@ -178,7 +203,7 @@ function Settingaccount() {
                     />
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#f4f7fa] p-4 flex justify-between items-center my-3">
+                <div className="my-3 flex items-center justify-between rounded-2xl bg-[#f4f7fa] p-4 dark:bg-slate-800">
                   <div>
                     <h1 className="font-bold">Marketing emails</h1>
                     <p className="text-sm font-semibold text-gray-400">
@@ -192,7 +217,7 @@ function Settingaccount() {
                     />
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#f4f7fa] p-4 flex justify-between items-center">
+                <div className="flex items-center justify-between rounded-2xl bg-[#f4f7fa] p-4 dark:bg-slate-800">
                   <div>
                     <h1 className="font-bold">Weekly reports</h1>
                     <p className="text-sm font-semibold text-gray-400">
