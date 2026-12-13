@@ -917,7 +917,7 @@ export default function Page() {
       >
         <a
           href="#top"
-          className="flex items-center gap-[0.4rem] f-display font-semibold text-[1.4rem] tracking-[-0.01em] text-[rgb(var(--ink))] max-[480px]:text-[1.1rem] max-[480px]:gap-[0.3rem]"
+          className="flex items-center gap-[0.4rem] f-display font-semibold text-[1.4rem] tracking-[-0.01em] text-[rgb(var(--ink))] max-[480px]:text-[1rem] max-[480px]:gap-[0.3rem]"
         >
           <Image
             src="/images/logo.png"
@@ -927,7 +927,7 @@ export default function Page() {
             priority
             className="w-[30px] h-[30px] object-contain [filter:drop-shadow(0_0_6px_rgba(124,108,255,0.3))] max-[480px]:w-[24px] max-[480px]:h-[24px]"
           />
-          <span className="max-[480px]:hidden">Xorvia</span>
+          <span>Xorvia</span>
         </a>
         <nav className="flex gap-8 max-[768px]:hidden" aria-label="Primary">
           {NAV_LINKS.map(([href, label]) => (

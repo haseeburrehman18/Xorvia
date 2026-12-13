@@ -65,7 +65,7 @@ function OverviewPage({ startup, user }) {
   }
 
   return (
-    <div className="p-4" data-currency={currency}>
+    <div className="min-w-0 p-4" data-currency={currency}>
       <div>
         <p className="font-bold text-3xl">
           Welcome back{user?.name ? `, ${user.name}` : ""}
@@ -74,7 +74,7 @@ function OverviewPage({ startup, user }) {
       <div className="py-2 pb-5 text-sm text-gray-500">
         Here&apos;s your startup progress Overview.
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4 pb-5">
+      <div className="grid grid-cols-1 gap-4 pb-5 sm:grid-cols-2 lg:grid-cols-4">
         <Overviewcard
           icon={<FiCheck />}
           status={startup.validationReport?.verdictLabel || "Pending"}
@@ -107,10 +107,10 @@ function OverviewPage({ startup, user }) {
           color="text-[#4B6078]"
         />
       </div>
-      <div className="flex gap-6 md:flex-row flex-col">
-        <div className="p-4 lg:w-[65%] sm:w-[55%] rounded-2xl h-auto bg-white">
-          <div className="flex justify-between">
-            <p className="font-bold text-xl">Your Startup: {startup.name}</p>
+      <div className="flex min-w-0 flex-col gap-6 lg:flex-row">
+        <div className="min-w-0 rounded-2xl bg-white p-4 lg:flex-[1.85]">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <p className="min-w-0 break-words font-bold text-xl">Your Startup: {startup.name}</p>
             <button
               type="button"
               onClick={() => router.push("/app/setting?tab=startup")}
@@ -131,14 +131,14 @@ function OverviewPage({ startup, user }) {
               <p className="text-gray-600 text-sm font-bold">Description</p>
               <p className="text-gray-500 py-1">{startup.description}</p>
             </div>
-            <div className="flex justify-start items-center gap-25 pt-5">
-              <div>
+            <div className="flex flex-wrap items-start gap-x-8 gap-y-4 pt-5">
+              <div className="min-w-0 flex-1">
                 <div className="text-gray-600 font-bold text-sm py-1">
                   Target Market
                 </div>
                 <div className="text-gray-500 text-sm">{startup.targetMarket}</div>
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="text-gray-600 font-bold text-sm py-1">
                   Budget Range
                 </div>
@@ -147,7 +147,7 @@ function OverviewPage({ startup, user }) {
             </div>
           </div>
         </div>
-        <div className="p-4 lg:w-[35%] sm:w-[45%] rounded-2xl h-auto bg-white">
+        <div className="min-w-0 rounded-2xl bg-white p-4 lg:flex-1">
           <div className="font-bold text-xl pb-5">Quick Actions</div>
           <div className="grid sm:grid-rows-1 gap-3.5">
             <button
@@ -177,8 +177,8 @@ function OverviewPage({ startup, user }) {
           </div>
         </div>
       </div>
-      <div className="flex md:flex-row flex-col gap-6 pt-6">
-        <div className="p-4 rounded-2xl bg-white sm:w-full md:w-[50%] lg:w-[50%]">
+      <div className="flex min-w-0 flex-col gap-6 pt-6 lg:flex-row">
+        <div className="min-w-0 flex-1 rounded-2xl bg-white p-4">
           <p className="font-bold text-[17px]">Completion Progress</p>
           <OverviewProgress name="Idea Validation" per={percent(progress.ideaValidation)} />
           <OverviewProgress name="Business Plan" per={percent(progress.businessPlan)} />
@@ -188,10 +188,10 @@ function OverviewPage({ startup, user }) {
           <OverviewProgress name="Launch Roadmap" per={percent(progress.launchRoadmap)} />
           <OverviewProgress name="Growth & Scaling" per={percent(progress.growthPlan)} />
         </div>
-        <div className="p-4 rounded-2xl shadow-lg bg-white sm:w-full md:w-[50%] lg:w-[50%]">
+        <div className="min-w-0 flex-1 rounded-2xl bg-white p-4 shadow-lg">
           <p className="font-bold text-[17px]">Recommended Next Steps</p>
-          <div className="flex">
-            <div className="flex flex-col gap-13 mx-4 pt-9 w-[8%]">
+          <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4">
+            <div className="flex flex-col gap-13 pt-9">
               <p className="bg-linear-to-br from-[#15ccbd] to-[#17b7d0] p-3 rounded-md w-9.5 text-white text-md font-bold">
                 <LuPanelsTopLeft />
               </p>
@@ -205,10 +205,10 @@ function OverviewPage({ startup, user }) {
                 <RiTeamLine />
               </div>
             </div>
-            <div className="w-[80%] flex flex-col gap-12 mx-4 pt-9">
+            <div className="flex min-w-0 flex-col gap-12 pt-9">
               <div>
                 <div className="flex justify-between">
-                  <p className="font-semibold">Complete Website Copy</p>
+                  <p className="min-w-0 break-words font-semibold">Complete Website Copy</p>
                   <button
                     type="button"
                     aria-label="Open website"
@@ -224,7 +224,7 @@ function OverviewPage({ startup, user }) {
               </div>
               <div>
                 <div className="flex justify-between">
-                  <p className="font-semibold">Review Marketing Plan</p>
+                  <p className="min-w-0 break-words font-semibold">Review Marketing Plan</p>
                   <button
                     type="button"
                     aria-label="Open marketing"
@@ -240,7 +240,7 @@ function OverviewPage({ startup, user }) {
               </div>
               <div>
                 <div className="flex justify-between">
-                  <p className="font-semibold">Prepare Launch</p>
+                  <p className="min-w-0 break-words font-semibold">Prepare Launch</p>
                   <button
                     type="button"
                     aria-label="Open launch plan"
@@ -256,7 +256,7 @@ function OverviewPage({ startup, user }) {
               </div>
               <div>
                 <div className="flex justify-between">
-                  <p className="font-semibold">Define Team Roles</p>
+                  <p className="min-w-0 break-words font-semibold">Define Team Roles</p>
                   <button
                     type="button"
                     aria-label="Open startup settings"
