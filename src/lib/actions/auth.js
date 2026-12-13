@@ -22,6 +22,12 @@ const refreshCookieOptions = {
   path: "/",
 };
 
+async function saveSessionTokens({ accessToken, refreshToken }) {
+  const cookieStore = await cookies();
+  cookieStore.set("accessToken", accessToken, accessCookieOptions);
+  cookieStore.set("refreshToken", refreshToken, refreshCookieOptions);
+}
+
 export async function signup(name, email, password) {
   try {
     await axios.post(`${BackendUrl}/auth/signup`, { name, email, password });
@@ -45,10 +51,7 @@ export async function login(email, password) {
       { withCredentials: true },
     );
 
-    const { accessToken, refreshToken } = res.data;
-    let cookieStore = await cookies();
-    cookieStore.set("accessToken", accessToken, accessCookieOptions);
-    cookieStore.set("refreshToken", refreshToken, refreshCookieOptions);
+    await saveSessionTokens(res.data);
 
     return { success: true, message: "Login successful" };
   } catch (error) {
@@ -76,7 +79,7 @@ export async function refreshToken() {
     cookieStore.set("accessToken", newAccessToken, accessCookieOptions);
     cookieStore.set("refreshToken", newRefreshToken, refreshCookieOptions);
     return true;
-  } catch (error) {
+  } catch {
     cookieStore.delete("accessToken");
     cookieStore.delete("refreshToken");
 

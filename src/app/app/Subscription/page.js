@@ -57,7 +57,7 @@ function SubscriptionPage() {
 
   return (
     <div data-currency={currency}>
-      <div className="p-15 ">
+      <div className="px-5 py-8 sm:px-7 lg:px-10">
         <div className="flex flex-col gap-2 justify-center items-center">
           <h1 className="font-bold text-[34px]">Simple, Transparent Pricing</h1>
           <p className="text-sm text-gray-500 font-semibold ">
@@ -65,7 +65,7 @@ function SubscriptionPage() {
             cancel anytime.
           </p>
         </div>
-        <div className="mt-20 grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-10 grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           <Freeplan current={current === "FREE"} locked={planRank.FREE < planRank[current]} onSelect={() => choose("FREE")} price={formatCurrency(0, "USD", currency)} />
           <Starterplan
             current={current === "PLUS"}

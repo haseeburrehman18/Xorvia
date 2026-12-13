@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function GoogleCallbackPage() {
+  const router = useRouter();
+  const handled = useRef(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (handled.current) return;
+    handled.current = true;
+
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const accessToken = params.get("accessToken");
+    const refreshToken = params.get("refreshToken");
+    window.history.replaceState(null, "", window.location.pathname);
+
+    if (!accessToken || !refreshToken) {
+      queueMicrotask(() =>
+        setError("Google sign-in did not return a valid session. Please try again."),
+      );
+      return;
+    }
+
+    fetch("/api/auth/google/callback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ accessToken, refreshToken }),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("We couldn't complete Google sign-in. Please try again.");
+        }
+        router.replace("/app/Overview");
+      })
+      .catch((callbackError) => {
+        setError(callbackError.message);
+      });
+  }, [router]);
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6 text-slate-900">
+      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+        {error ? (
+          <>
+            <h1 className="text-xl font-semibold">Sign-in didn&apos;t finish</h1>
+            <p className="mt-3 text-sm text-slate-600">{error}</p>
+            <a
+              href="/auth/Login"
+              className="mt-6 inline-flex rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700"
+            >
+              Return to login
+            </a>
+          </>
+        ) : (
+          <>
+            <div className="mx-auto size-8 animate-spin rounded-full border-4 border-slate-200 border-t-teal-600" />
+            <h1 className="mt-5 text-xl font-semibold">Signing you in…</h1>
+            <p className="mt-2 text-sm text-slate-600">
+              Just a moment while we open your workspace.
+            </p>
+          </>
+        )}
+      </section>
+    </main>
+  );
+}

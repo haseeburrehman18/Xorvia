@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import PageLoader from "./PageLoader";
 import { api } from "../lib/api";
@@ -15,8 +15,10 @@ export function StartupProvider({ children }) {
   const [validation, setValidation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const requestId = useRef(0);
 
   const reload = useCallback(async (preferredId) => {
+    const currentRequest = ++requestId.current;
     setLoading(true);
     setError("");
     try {
@@ -24,6 +26,7 @@ export function StartupProvider({ children }) {
         api.get("/user"),
         api.get("/startup"),
       ]);
+      if (currentRequest !== requestId.current) return;
       const list = Array.isArray(listRes.data) ? listRes.data : [];
       setUser(userRes.data);
       setStartups(list);
@@ -50,14 +53,17 @@ export function StartupProvider({ children }) {
 
       localStorage.setItem(ACTIVE_STARTUP_KEY, chosen.id);
       const detail = await api.get(`/startup/${chosen.id}/detail`);
+      if (currentRequest !== requestId.current) return;
       setStartup(detail.data);
 
       try {
         const report = await api.get(
           `/startups/${chosen.id}/idea-validation`,
         );
+        if (currentRequest !== requestId.current) return;
         setValidation(report.data);
       } catch (reportError) {
+        if (currentRequest !== requestId.current) return;
         if (reportError.response?.status === 404) {
           setValidation(detail.data?.validationReport || null);
         } else {
@@ -65,6 +71,7 @@ export function StartupProvider({ children }) {
         }
       }
     } catch (loadError) {
+      if (currentRequest !== requestId.current) return;
       if (
         loadError.response?.status === 401 &&
         typeof window !== "undefined"
@@ -74,12 +81,19 @@ export function StartupProvider({ children }) {
       }
       setError(apiMessage(loadError, "Could not load your startup"));
     } finally {
-      setLoading(false);
+      if (currentRequest === requestId.current) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    reload();
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) reload();
+    });
+    return () => {
+      active = false;
+      requestId.current += 1;
+    };
   }, [reload]);
 
   return (
