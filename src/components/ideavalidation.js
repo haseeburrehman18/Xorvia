@@ -6,8 +6,8 @@ import { RiGroupLine } from 'react-icons/ri'
 function Ideavalidation({ score, grade, verdictLabel, marketSize, growthRate, targetCustomers }) {
     return (
         <div className='p-5'>
-            <div className='p-5 border-3 border-[#BDF9EE] rounded-2xl bg-[#EEFDFC] flex justify-between'>
-                <div>
+            <div className='flex flex-col justify-between gap-4 rounded-2xl border-3 border-[#BDF9EE] bg-[#EEFDFC] p-5 sm:flex-row sm:items-center'>
+                <div className='min-w-0'>
                     <h1 className='text-2xl font-bold'>Validation Verdict</h1>
                     <p className='text-gray-500 text-[13px] pb-3'>{verdictLabel || "Validation is still being prepared"}</p>
                     <div className='flex gap-3'>
@@ -15,7 +15,7 @@ function Ideavalidation({ score, grade, verdictLabel, marketSize, growthRate, ta
                         <p className='text-2xl font-bold text-[#0D9488]'>{score == null ? "—" : `${score}/100`}</p>
                     </div>
                 </div>
-                <div>
+                <div className='shrink-0 self-end sm:self-auto'>
                     <div className='flex flex-col justify-center items-center rounded-full sm:h-25 sm:w-25 h-15 w-15 bg-white shadow-lg'>
                         <div className='text-2xl sm:text-3xl text-[#0D9488] font-bold'>{grade || "—"}</div>
                         <div className='text-gray-500 text-xs sm:text-sm'>Score</div>

@@ -133,8 +133,8 @@ try {
                         you need to launch your startup.
                     </p>
 
-                    <div className='flex flex-1'>
-                        <div className='flex flex-col gap-3 ml-5 pt-9 w-[9%]'>
+                    <div className='grid flex-1 grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3'>
+                        <div className='flex flex-col gap-3 pt-9'>
                             <p className='bg-[#493272] p-3 rounded-lg w-10 text-[#25d2be] text-md font-bold'>
                                 <FiSearch />
                             </p>
@@ -158,7 +158,7 @@ try {
                             </div>
                         </div>
 
-                        <div className='w-[91%] flex flex-col gap-2.5 ml-2 text-white pt-9'>
+                        <div className='flex min-w-0 flex-col gap-2.5 pt-9 text-white'>
                             <div>
                                 <div className='flex justify-between'>
                                     <p className='font-semibold text-white'>Market Research</p>
@@ -217,8 +217,8 @@ try {
                     </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className='p-5 mt-4 w-full lg:w-[60%] min-h-screen'>
-                    <h1 className='font-bold text-3xl'>Tell Us About your Startup Idea</h1>
+                <form onSubmit={handleSubmit} className='mt-4 min-h-screen w-full p-5 lg:w-[60%]'>
+                    <h1 className='text-2xl font-bold sm:text-3xl'>Tell Us About your Startup Idea</h1>
                     <p className='text-sm font-semibold text-gray-500 mt-3'>
                         Share your vision and we'll help you build a complete business plan
                     </p>
@@ -360,14 +360,14 @@ try {
                         </div>
                     </div>
 
-                    <div className='flex justify-between items-center p-5 shadow-lg bg-white w-full rounded-2xl mt-4'>
-                        <span className='text-sm text-gray-500'>
+                    <div className='mt-4 flex w-full flex-col items-stretch justify-between gap-4 rounded-2xl bg-white p-5 shadow-lg sm:flex-row sm:items-center'>
+                        <span className='text-sm leading-relaxed text-gray-500'>
                             Your idea is saved when you build it
                         </span>
                         <button
                             type='submit'
                             disabled={submitting || usage.loading || atProjectLimit}
-                            className='rounded-xl py-3.5 px-6 sm:px-8 bg-linear-to-br from-[#15ccbd] to-[#17b7d0] flex gap-2 items-center text-white font-semibold hover:opacity-90 active:opacity-80 transition-opacity cursor-pointer disabled:opacity-60'
+                            className='flex items-center justify-center gap-2 rounded-xl bg-linear-to-br from-[#15ccbd] to-[#17b7d0] px-6 py-3.5 font-semibold text-white transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-60 sm:px-8'
                         >
                             <p>{submitting ? "Creating..." : "Build My Business"}</p>
                             <p><MdOutlineArrowForward /></p>

@@ -122,6 +122,58 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Shared responsive safeguards for app routes and generated content. */
+html,
+body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+main,
+section,
+article,
+aside,
+form {
+  min-width: 0;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+td,
+th {
+  overflow-wrap: anywhere;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+input,
+textarea,
+select,
+button {
+  max-width: 100%;
+}
 /* Reverse Spin */
 @keyframes spinReverse {
   from {
