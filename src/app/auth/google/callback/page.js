@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { api } from "../../../../lib/api";
+import { ACTIVE_STARTUP_KEY } from "../../../../lib/format";
 
 export default function GoogleCallbackPage() {
   const router = useRouter();
@@ -29,11 +32,29 @@ export default function GoogleCallbackPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ accessToken, refreshToken }),
     })
-      .then((response) => {
+      .then(async (response) => {
         if (!response.ok) {
           throw new Error("We couldn't complete Google sign-in. Please try again.");
         }
-        router.replace("/app/Overview");
+
+        let destination = "/main";
+        try {
+          const startupsResponse = await api.get("/startup");
+          const startups = Array.isArray(startupsResponse.data)
+            ? startupsResponse.data
+            : [];
+          if (startups.length > 0) {
+            const latestStartup = [...startups].sort(
+              (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+            )[0];
+            localStorage.setItem(ACTIVE_STARTUP_KEY, latestStartup.id);
+            destination = "/app/Overview";
+          }
+        } catch {
+          toast.error("Signed in, but your workspace could not be loaded yet.");
+        }
+
+        router.replace(destination);
       })
       .catch((callbackError) => {
         setError(callbackError.message);

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Sora, Inter, DM_Mono } from 'next/font/google';
 import Footer from '../components/footer';
+import Link from 'next/link';
 
 const sora = Sora({
   subsets: ['latin'],
@@ -915,7 +916,7 @@ export default function Page() {
             : 'py-[1.3rem] px-8 max-[768px]:py-3 max-[768px]:px-4 max-[480px]:py-2 max-[480px]:px-3'
         }`}
       >
-        <a
+        <Link
           href="#top"
           className="flex items-center gap-[0.4rem] f-display font-semibold text-[1.4rem] tracking-[-0.01em] text-[rgb(var(--ink))] max-[480px]:text-[1rem] max-[480px]:gap-[0.3rem]"
         >
@@ -928,16 +929,16 @@ export default function Page() {
             className="w-[30px] h-[30px] object-contain [filter:drop-shadow(0_0_6px_rgba(124,108,255,0.3))] max-[480px]:w-[24px] max-[480px]:h-[24px]"
           />
           <span>Xorvia</span>
-        </a>
+        </Link>
         <nav className="flex gap-8 max-[768px]:hidden" aria-label="Primary">
           {NAV_LINKS.map(([href, label]) => (
-            <a
+            <Link
               key={href}
               href={href}
               className="nav-link text-[0.92rem] text-[rgb(var(--ink)/78%)] relative py-[0.2rem] hover:text-[rgb(var(--ink))]"
             >
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex gap-[0.7rem] items-center max-[768px]:hidden">
@@ -949,12 +950,12 @@ export default function Page() {
           >
             <ThemeIcons />
           </button>
-          <a href="/auth/Login" className={`${BTN} ${BTN_GHOST} ${BTN_SM}`}>
+          <Link href="/auth/Login" className={`${BTN} ${BTN_GHOST} ${BTN_SM}`}>
             Sign in
-          </a>
-          <a href="/auth/Signup" className={`${BTN} ${BTN_FILL} ${BTN_SM}`}>
+          </Link>
+          <Link href="/auth/Signup" className={`${BTN} ${BTN_FILL} ${BTN_SM}`}>
             Start free
-          </a>
+          </Link>
         </div>
         <button
           className="hidden max-[768px]:flex flex-col gap-[5px] bg-transparent border-none cursor-pointer p-[6px]"
@@ -984,22 +985,22 @@ export default function Page() {
           ×
         </button>
         {NAV_LINKS.map(([href, label]) => (
-          <a
+          <Link
             key={href}
             href={href}
             onClick={() => setMenuOpen(false)}
             className="f-display text-[1.5rem] text-[rgb(var(--ink))] max-[480px]:text-[1.2rem]"
           >
             {label}
-          </a>
+          </Link>
         ))}
-        <a
+        <Link
           href="/auth/Signup"
           className={`${BTN} ${BTN_FILL} ${BTN_LG}`}
           onClick={() => setMenuOpen(false)}
         >
           Start free
-        </a>
+        </Link>
         <button
           type="button"
           onClick={toggleTheme}
@@ -1041,18 +1042,18 @@ export default function Page() {
               everything you need to go live.
             </p>
             <div className="hero-item flex gap-4 flex-wrap justify-center mt-[0.4rem] max-[768px]:flex-col max-[768px]:w-full max-[768px]:max-w-[320px] max-[480px]:gap-3 max-[480px]:mt-[0.2rem]">
-              <a
+              <Link
                 href="/main"
                 className={`${BTN} ${BTN_FILL} ${BTN_LG} max-[768px]:w-full`}
               >
                 Build my startup
-              </a>
-              <a
+              </Link>
+              <Link
                 href="#how"
                 className={`${BTN} ${BTN_GHOST} ${BTN_LG} max-[768px]:w-full`}
               >
                 See how it works →
-              </a>
+              </Link>
             </div>
             <p className="hero-item f-mono text-[0.72rem] tracking-[0.12em] text-[rgb(var(--ink)/65%)] mt-[0.2rem] max-[480px]:text-[0.65rem]">
               Free to start · No card required · Ready in 2–3 minutes
@@ -1257,12 +1258,12 @@ export default function Page() {
                     /month
                   </span>
                 </div>
-                <a
+                <Link
                   href="#"
                   className={`${BTN} ${p.featured ? BTN_FILL : BTN_GHOST} ${BTN_LG} w-full mb-[1.6rem] max-[480px]:mb-[1.2rem]`}
                 >
                   {p.cta}
-                </a>
+                </Link>
                 <ul className="list-none flex flex-col gap-[0.7rem] max-[480px]:gap-[0.5rem]">
                   {p.feats.map((f) => (
                     <li
@@ -1366,18 +1367,18 @@ export default function Page() {
               Free to start, no card required.
             </p>
             <div className="flex gap-4 flex-wrap justify-center mt-[0.4rem] max-[768px]:flex-col max-[768px]:w-full max-[768px]:max-w-[320px] max-[480px]:gap-3 max-[480px]:w-full">
-              <a
+              <Link
                 href="#"
                 className={`${BTN} ${BTN_FILL} ${BTN_LG} max-[768px]:w-full`}
               >
                 Build my startup
-              </a>
-              <a
+              </Link>
+              <Link
                 href="#how"
                 className={`${BTN} ${BTN_GHOST} ${BTN_LG} max-[768px]:w-full`}
               >
                 See how it works →
-              </a>
+              </Link>
             </div>
           </div>
         </section>

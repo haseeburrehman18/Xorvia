@@ -87,8 +87,8 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.72 0.12 184);
+  --primary-foreground: oklch(0.18 0.03 185);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -98,7 +98,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: oklch(0.72 0.12 184);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -168,30 +168,134 @@ table {
   table-layout: fixed;
 }
 
-.dark .app-shell [class~="bg-white"] {
+.dark {
+  color-scheme: dark;
+}
+
+.dark [class~="bg-white"] {
   background-color: #111827 !important;
 }
 
-.dark .app-shell [class~="bg-gray-50"],
-.dark .app-shell [class~="bg-gray-100"] {
+.dark [class~="bg-gray-50"],
+.dark [class~="bg-gray-100"],
+.dark [class~="bg-slate-50"],
+.dark [class~="bg-slate-100"] {
   background-color: #0f172a !important;
 }
 
-.dark .app-shell [class~="text-gray-900"],
-.dark .app-shell [class~="text-gray-800"],
-.dark .app-shell [class~="text-slate-900"] {
+.dark [class~="bg-green-50"],
+.dark [class~="bg-emerald-50"],
+.dark [class~="bg-lime-50"],
+.dark [class~="bg-teal-50"] {
+  background-color: rgb(20 184 166 / 12%) !important;
+}
+
+.dark [class*="bg-[#F0FDF4]"] {
+  background-color: rgb(20 184 166 / 12%) !important;
+}
+
+.dark [class*="bg-[#F9FAFB]"],
+.dark [class*="bg-[#ebf0f5]"],
+.dark [class*="bg-[#f4f7fa]"] {
+  background-color: #1e293b !important;
+}
+
+.dark [class*="bg-[#EEFDFD]"] {
+  background-color: rgb(20 184 166 / 12%) !important;
+}
+
+.dark [class*="bg-[#FBF3FB]"] {
+  background-color: #292237 !important;
+}
+
+.dark [class*="bg-[#FEF2F2]"] {
+  background-color: rgb(239 68 68 / 12%) !important;
+}
+
+.dark [class~="text-gray-900"],
+.dark [class~="text-gray-800"],
+.dark [class~="text-slate-900"] {
   color: #f1f5f9 !important;
 }
 
-.dark .app-shell [class~="text-gray-700"],
-.dark .app-shell [class~="text-gray-600"],
-.dark .app-shell [class~="text-slate-700"] {
+.dark [class~="text-gray-700"],
+.dark [class~="text-gray-600"],
+.dark [class~="text-slate-700"] {
   color: #cbd5e1 !important;
 }
 
-.dark .app-shell [class~="border-gray-200"],
-.dark .app-shell [class~="border-gray-300"] {
+.dark [class~="text-gray-500"],
+.dark [class~="text-slate-500"],
+.dark [class~="text-slate-600"] {
+  color: #94a3b8 !important;
+}
+
+.dark [class~="text-black"],
+.dark [class*="text-[#424649]"],
+.dark [class*="text-[#434f65]"],
+.dark [class*="text-[#374160]"] {
+  color: #cbd5e1 !important;
+}
+
+.dark [class~="text-green-700"],
+.dark [class~="text-emerald-700"],
+.dark [class~="text-teal-700"] {
+  color: #5eead4 !important;
+}
+
+.dark [class~="border-gray-200"],
+.dark [class~="border-gray-300"],
+.dark [class~="border-teal-100"],
+.dark [class~="border-emerald-200"] {
   border-color: #334155 !important;
+}
+
+.dark .app-shell button:focus-visible,
+.dark .app-shell a[role="button"]:focus-visible,
+.dark .app-shell [data-slot="button"]:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 3px;
+}
+
+.dark .xv-page {
+  --xv-ink: #f1f5f9;
+  --xv-ink-2: #94a3b8;
+  --xv-field: #0f172a;
+  --xv-field-line: #334155;
+  --xv-link: #a5b4fc;
+  background:
+    radial-gradient(60% 50% at 8% 0%, #1e1b4b 0%, transparent 70%),
+    radial-gradient(60% 55% at 100% 100%, #172554 0%, transparent 70%),
+    linear-gradient(135deg, #0b1120 0%, #111827 50%, #0b1120 100%);
+}
+
+.dark .xv-shell,
+.dark .xv-right {
+  background: #111827;
+}
+
+.dark .xv-curve-a,
+.dark .xv-curve-b {
+  opacity: 0.14;
+}
+
+.dark .xv-input:focus {
+  background: #111827;
+}
+
+.dark .xv-oauth-btn {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.dark .xv-divider {
+  color: #94a3b8;
+}
+
+.dark .xv-success-icon {
+  background: #1e293b;
+  border-color: #475569;
 }
 
 input,
