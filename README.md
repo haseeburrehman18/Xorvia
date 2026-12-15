@@ -20,6 +20,8 @@ Set `NEXT_PUBLIC_BACKEND_URL` to the NestJS API URL in `.env.local`. Google sign
 
 Dark mode is available in **Settings → Account → Appearance** and is saved for the whole app.
 
+Microsoft Clarity is initialized across the frontend with project ID `ztlcmleq5v`. To override it for another deployment, set `NEXT_PUBLIC_CLARITY_PROJECT_ID` in the frontend environment before building.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
