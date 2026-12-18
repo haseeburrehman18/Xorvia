@@ -13,7 +13,7 @@ function Keygrowthlevers({ title, impact = "Medium", description, actionItems = 
         <div className='p-4 bg-[#FAFBFC] rounded-2xl border my-2'>
             <div>
                 <div className='flex items-center justify-between'>
-                    <div className='rounded-xl p-3 text-white font-bold bg-linear-to-br from-[#2fc7c2] to-[#ffffff]'><GrLocation /></div>
+                    <div className='rounded-xl p-3 text-white font-bold bg-linear-to-br from-[#4a6cf7] to-[#ffffff]'><GrLocation /></div>
                     <div className={`text-[12px] rounded-2xl py-1 px-3 font-bold ${impactStyle[impact] || impactStyle.Medium}`}>{impact} Impact</div>
                 </div>
                 <div className='font-bold my-3.5'>{title}</div>
@@ -22,7 +22,7 @@ function Keygrowthlevers({ title, impact = "Medium", description, actionItems = 
                     <h1 className='font-bold text-[15px] text-gray-600'>Action Items:</h1>
                     {actionItems.map((item) => (
                         <div className='flex items-center gap-2 my-2' key={item}>
-                            <p className='text-[#39af84]'><MdOutlineKeyboardArrowRight /></p>
+                            <p className='text-[#4a6cf7]'><MdOutlineKeyboardArrowRight /></p>
                             <p className='text-sm text-gray-500 font-semibold'>{item}</p>
                         </div>
                     ))}

@@ -7,7 +7,7 @@ export default function PageLoader({ label = "Loading..." }) {
     >
       <span
         aria-hidden="true"
-        className="h-11 w-11 animate-spin rounded-full border-4 border-teal-100 border-t-teal-600"
+        className="h-11 w-11 animate-spin rounded-full border-4 border-indigo-100 border-t-indigo-600"
       />
       <span className="text-sm font-medium text-slate-600">{label}</span>
     </div>

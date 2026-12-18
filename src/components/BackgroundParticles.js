@@ -15,7 +15,7 @@ export default function BackgroundParticles() {
       {particles.map((p) => (
         <motion.div
           key={p.id}
-          className="absolute rounded-full bg-[#693493]"
+          className="absolute rounded-full bg-[#7c6cff]"
           style={{
             width: p.size,
             height: p.size,

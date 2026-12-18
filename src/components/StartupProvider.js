@@ -123,10 +123,10 @@ export function StartupGate({ children }) {
   }
   if (!value.startup) {
     return (
-      <div className="m-5 rounded-2xl border border-teal-100 bg-white p-8 text-center shadow-sm">
+      <div className="m-5 rounded-2xl border border-indigo-100 bg-white p-8 text-center shadow-sm">
         <h2 className="text-lg font-bold text-slate-900">Create a startup to get started</h2>
         <p className="mt-2 text-sm text-gray-500">Your startup workspace and planning tools will appear here.</p>
-        <Link href="/main" className="mt-5 inline-flex rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700">
+        <Link href="/main" className="mt-5 inline-flex rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
           Create your startup
         </Link>
       </div>
@@ -140,9 +140,9 @@ export function StartupRequiredBanner() {
   if (loading || error || startups.length > 0) return null;
 
   return (
-    <div className="flex flex-col gap-3 border-b border-teal-100 bg-teal-50 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-b border-indigo-100 bg-indigo-50 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-slate-700">Create your startup to unlock the workspace tools.</p>
-      <Link href="/main" className="inline-flex w-fit rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">
+      <Link href="/main" className="inline-flex w-fit rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
         Create startup
       </Link>
     </div>

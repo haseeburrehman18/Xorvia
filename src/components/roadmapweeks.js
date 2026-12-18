@@ -17,7 +17,7 @@ function Roadmapweeks({ week = 1, title = "", goals = [], metrics = [] }) {
                     <h1 className='font-bold text-[15px] text-gray-600'>Goals:</h1>
                     {goals.map((goal) => (
                         <div className='flex items-center gap-2 my-2' key={goal}>
-                            <p className='text-[#39af84]'><MdOutlineCheckCircle /></p>
+                            <p className='text-[#4a6cf7]'><MdOutlineCheckCircle /></p>
                             <p className='text-sm text-gray-500 font-semibold'>{goal}</p>
                         </div>
                     ))}
@@ -26,7 +26,7 @@ function Roadmapweeks({ week = 1, title = "", goals = [], metrics = [] }) {
                     <h1 className='font-bold text-[15px] text-gray-600'>Success Metrices:</h1>
                     {metrics.map((metric) => (
                         <div className='flex items-center gap-2 my-2' key={metric}>
-                            <p className='text-[#39af84]'><RiBarChartLine /></p>
+                            <p className='text-[#4a6cf7]'><RiBarChartLine /></p>
                             <p className='text-sm text-gray-500 font-semibold'>{metric}</p>
                         </div>
                     ))}

@@ -123,7 +123,7 @@ function OverviewPage({ startup, user }) {
           <div>
             <h1 className="pt-6 text-gray-600 font-bold text-sm">Industry</h1>
             <div className="py-1">
-              <p className="inline-block rounded-md bg-[#F0FDFA] p-1 text-[13px] font-bold text-[#28837C]">
+              <p className="inline-block rounded-md bg-[#eef2ff] p-1 text-[13px] font-bold text-[#28837C]">
                 {industryLabel(startup.industry)}
               </p>
             </div>
@@ -153,7 +153,7 @@ function OverviewPage({ startup, user }) {
             <button
               type="button"
               onClick={exportPlan}
-              className="flex items-center justify-between rounded-2xl bg-linear-to-br from-[#15ccbd] to-[#17b7d0] p-4 text-white shadow-md"
+              className="flex items-center justify-between rounded-2xl bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] p-4 text-white shadow-md"
             >
               <span className="font-semibold">Download Business Plan</span>
               <RiDownloadLine />
@@ -192,16 +192,16 @@ function OverviewPage({ startup, user }) {
           <p className="font-bold text-[17px]">Recommended Next Steps</p>
           <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4">
             <div className="flex flex-col gap-13 pt-9">
-              <p className="bg-linear-to-br from-[#15ccbd] to-[#17b7d0] p-3 rounded-md w-9.5 text-white text-md font-bold">
+              <p className="bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] p-3 rounded-md w-9.5 text-white text-md font-bold">
                 <LuPanelsTopLeft />
               </p>
-              <div className="bg-linear-to-br from-[#15ccbd] to-[#17b7d0] p-3 rounded-md w-9.5 text-white text-md font-bold">
+              <div className="bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] p-3 rounded-md w-9.5 text-white text-md font-bold">
                 <TbSpeakerphone />
               </div>
-              <div className="bg-linear-to-br from-[#15ccbd] to-[#17b7d0] p-3 rounded-md w-9.5 text-white text-md font-bold">
+              <div className="bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] p-3 rounded-md w-9.5 text-white text-md font-bold">
                 <HiOutlineRocketLaunch />
               </div>
-              <div className="bg-linear-to-br from-[#15ccbd] to-[#17b7d0] p-3 rounded-md w-9.5 text-white text-md font-bold">
+              <div className="bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] p-3 rounded-md w-9.5 text-white text-md font-bold">
                 <RiTeamLine />
               </div>
             </div>

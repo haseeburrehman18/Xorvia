@@ -37,7 +37,7 @@ function    Overview() {
                     <div>
                         <h1 className='pt-6 text-gray-600 font-bold text-sm'>Industry</h1>
                         <div className='py-1'>
-                            <button className='bg-[#F0FDFA] rounded-md text-[#28837C] '>
+                            <button className='bg-[#eef2ff] rounded-md text-[#28837C] '>
                                 <p className='text-[13px] p-1 font-bold'>Food & Beverage</p>
                             </button>
                         </div>
@@ -90,7 +90,7 @@ function    Overview() {
                         </div>
                         <div className='w-full mt-2'>
                             <div className='w-full h-2 bg-gray-200 rounded-2xl'>
-                                <div className='h-2 rounded-2xl bg-[#0DB7BC]'>
+                                <div className='h-2 rounded-2xl bg-[#4a6cf7]'>
                                 </div>
                             </div>
                         </div>
@@ -106,7 +106,7 @@ function    Overview() {
                         </div>
                         <div className='w-full mt-2'>
                             <div className='w-full h-2 bg-gray-200 rounded-2xl'>
-                                <div className='h-2 rounded-2xl bg-[#0DB7BC]'>
+                                <div className='h-2 rounded-2xl bg-[#4a6cf7]'>
                                 </div>
                             </div>
                         </div>
@@ -122,7 +122,7 @@ function    Overview() {
                         </div>
                         <div className='w-full mt-2'>
                             <div className='w-full h-2 bg-gray-200 rounded-2xl'>
-                                <div className='h-2 rounded-2xl bg-[#0DB7BC]'>
+                                <div className='h-2 rounded-2xl bg-[#4a6cf7]'>
                                 </div>
                             </div>
                         </div>
@@ -138,7 +138,7 @@ function    Overview() {
                         </div>
                         <div className='w-full mt-2'>
                             <div className='w-full h-2 bg-gray-200 rounded-2xl'>
-                                <div className='h-2 rounded-2xl bg-[#0DB7BC]'>
+                                <div className='h-2 rounded-2xl bg-[#4a6cf7]'>
                                 </div>
                             </div>
                         </div>
@@ -196,16 +196,16 @@ function    Overview() {
                     <p className='font-bold text-[17px]'>Recommended Next Steps</p>
                     <div className='flex'>
                         <div className='flex flex-col gap-13 mx-4 pt-9 w-[8%]'>
-                            <p className='bg-[#0DB7BC] p-3 rounded-md w-9.5 text-white text-md font-bold'>
+                            <p className='bg-[#4a6cf7] p-3 rounded-md w-9.5 text-white text-md font-bold'>
                                 <BsReverseLayoutTextWindowReverse />
                             </p>
-                            <div className='bg-[#0DB7BC] p-3 rounded-md w-9.5  text-white text-md font-bold'>
+                            <div className='bg-[#4a6cf7] p-3 rounded-md w-9.5  text-white text-md font-bold'>
                                 <TbSpeakerphone />
                             </div>
-                            <div className='bg-[#0DB7BC] p-3 rounded-md w-9.5 text-white text-md font-bold'>
+                            <div className='bg-[#4a6cf7] p-3 rounded-md w-9.5 text-white text-md font-bold'>
                                 <HiOutlineRocketLaunch />
                             </div>
-                            <div className='bg-[#0DB7BC] p-3 rounded-md w-9.5 text-white text-md font-bold'>
+                            <div className='bg-[#4a6cf7] p-3 rounded-md w-9.5 text-white text-md font-bold'>
                                 <RiTeamLine />
                             </div>
                         </div>

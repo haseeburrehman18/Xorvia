@@ -111,7 +111,7 @@ try {
         <div className='min-h-screen'>
             <div className='flex flex-col lg:flex-row'>
 
-                <div className='flex flex-col p-5 w-full lg:w-[40%] bg-linear-to-br from-[#2A1B58] to-[#7c3cb0] lg:min-h-screen'>
+                <div className='flex flex-col p-5 w-full lg:w-[40%] bg-linear-to-br from-[#090a0f] via-[#111827] to-[#3d5ee8] lg:min-h-screen'>
                     <div className='p-2'>
                         <a
                             href="#top"
@@ -120,7 +120,7 @@ try {
                             <img
                                 src={'/images/logo.png'}
                                 alt="Xorvia"
-                                className="w-[32px] h-[30px] object-contain [filter:drop-shadow(0_0_8px_rgba(124,108,255,0.5))] max-[480px]:w-[24px] max-[480px]:h-[24px]"
+                                className="w-[32px] h-[30px] object-contain [filter:drop-shadow(0_0_8px_rgba(74,108,247,0.55))] max-[480px]:w-[24px] max-[480px]:h-[24px]"
                             />
                             <span className="max-[480px]:hidden"></span>
                         </a>
@@ -135,25 +135,25 @@ try {
 
                     <div className='grid flex-1 grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3'>
                         <div className='flex flex-col gap-3 pt-9'>
-                            <p className='bg-[#493272] p-3 rounded-lg w-10 text-[#25d2be] text-md font-bold'>
+                            <p className='bg-[#1f2a44] p-3 rounded-lg w-10 text-[#7c6cff] text-md font-bold'>
                                 <FiSearch />
                             </p>
-                            <div className='bg-[#493272] p-3 rounded-lg w-10 text-[#25d2be] text-md font-bold'>
+                            <div className='bg-[#1f2a44] p-3 rounded-lg w-10 text-[#7c6cff] text-md font-bold'>
                                 <GrDocumentText />
                             </div>
-                            <div className='bg-[#493272] p-3 rounded-lg w-10 text-[#25d2be] text-md font-bold'>
+                            <div className='bg-[#1f2a44] p-3 rounded-lg w-10 text-[#7c6cff] text-md font-bold'>
                                 <MdOutlineColorLens />
                             </div>
-                            <div className='bg-[#493272] p-3 rounded-lg w-10 text-[#25d2be] text-md font-bold'>
+                            <div className='bg-[#1f2a44] p-3 rounded-lg w-10 text-[#7c6cff] text-md font-bold'>
                                 <BiLineChart />
                             </div>
-                            <div className='bg-[#493272] p-3 rounded-lg w-10 text-[#25d2be] text-md font-bold'>
+                            <div className='bg-[#1f2a44] p-3 rounded-lg w-10 text-[#7c6cff] text-md font-bold'>
                                 <RiLayoutLine />
                             </div>
-                            <div className='bg-[#493272] p-3 rounded-lg w-10 text-[#25d2be] text-md font-bold'>
+                            <div className='bg-[#1f2a44] p-3 rounded-lg w-10 text-[#7c6cff] text-md font-bold'>
                                 <TbSpeakerphone />
                             </div>
-                            <div className='bg-[#493272] p-3 rounded-lg w-10 text-[#25d2be] text-md font-bold'>
+                            <div className='bg-[#1f2a44] p-3 rounded-lg w-10 text-[#7c6cff] text-md font-bold'>
                                 <RiRocketLine />
                             </div>
                         </div>
@@ -212,7 +212,7 @@ try {
                     </div>
 
                     <div className='flex gap-2 items-center mt-8 pb-2'>
-                        <div className='text-[#25d2be]'><FaRegClock /></div>
+                        <div className='text-[#7c6cff]'><FaRegClock /></div>
                         <div className='text-gray-400 font-semibold text-sm'>Estimated time: 2-3 minutes</div>
                     </div>
                 </div>
@@ -222,9 +222,9 @@ try {
                     <p className='text-sm font-semibold text-gray-500 mt-3'>
                         Share your vision and we'll help you build a complete business plan
                     </p>
-                    <div className="mt-4 rounded-xl border border-teal-100 bg-teal-50 p-4 text-sm text-slate-700">
+                    <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50 p-4 text-sm text-slate-700">
                         {usage.loading ? "Checking your project allowance..." : usage.error ? "Project limits are enforced when you create a project." : `${usage.plan} plan: ${usage.projectCount} of ${usage.projectLimit} projects used.`}
-                        {atProjectLimit && <div className="mt-2"><Link href="/app/Subscription" className="font-semibold text-teal-700 underline">Upgrade your plan to create another project</Link></div>}
+                        {atProjectLimit && <div className="mt-2"><Link href="/app/Subscription" className="font-semibold text-indigo-700 underline">Upgrade your plan to create another project</Link></div>}
                     </div>
 
                     <div className='bg-white rounded-2xl p-4 mt-4'>
@@ -302,7 +302,7 @@ try {
                                 type='button'
                                 onClick={() => setdata((prev) => ({ ...prev, budgetRange: "Under $10k" }))}
                                 aria-pressed={data.budgetRange === "Under $10k"}
-                                className={`rounded-2xl border border-gray-200 p-5 flex items-center justify-center text-sm cursor-pointer hover:border-[#25d2be] hover:bg-teal-50 hover:text-[#25d2be] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#25d2be] ${data.budgetRange === "Under $10k" ? "border-[#25d2be] bg-teal-50 text-[#25d2be]" : "bg-white"}`}
+                                className={`rounded-2xl border border-gray-200 p-5 flex items-center justify-center text-sm cursor-pointer hover:border-[#4a6cf7] hover:bg-indigo-50 hover:text-[#4a6cf7] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a6cf7] ${data.budgetRange === "Under $10k" ? "border-[#4a6cf7] bg-indigo-50 text-[#4a6cf7]" : "bg-white"}`}
                             >
                                 Under $10k
                             </button>
@@ -310,7 +310,7 @@ try {
                                 type='button'
                                 onClick={() => setdata((prev) => ({ ...prev, budgetRange: "$10k – $50k" }))}
                                 aria-pressed={data.budgetRange === "$10k – $50k"}
-                                className={`rounded-2xl border border-gray-200 p-5 flex items-center justify-center text-sm cursor-pointer hover:border-[#25d2be] hover:bg-teal-50 hover:text-[#25d2be] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#25d2be] ${data.budgetRange === "$10k – $50k" ? "border-[#25d2be] bg-teal-50 text-[#25d2be]" : "bg-white"}`}
+                                className={`rounded-2xl border border-gray-200 p-5 flex items-center justify-center text-sm cursor-pointer hover:border-[#4a6cf7] hover:bg-indigo-50 hover:text-[#4a6cf7] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a6cf7] ${data.budgetRange === "$10k – $50k" ? "border-[#4a6cf7] bg-indigo-50 text-[#4a6cf7]" : "bg-white"}`}
                             >
                                 $10k – $50k
                             </button>
@@ -318,7 +318,7 @@ try {
                                 type='button'
                                 onClick={() => setdata((prev) => ({ ...prev, budgetRange: "$50k – $100k" }))}
                                 aria-pressed={data.budgetRange === "$50k – $100k"}
-                                className={`rounded-2xl border border-gray-200 p-5 flex items-center justify-center text-sm cursor-pointer hover:border-[#25d2be] hover:bg-teal-50 hover:text-[#25d2be] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#25d2be] ${data.budgetRange === "$50k – $100k" ? "border-[#25d2be] bg-teal-50 text-[#25d2be]" : "bg-white"}`}
+                                className={`rounded-2xl border border-gray-200 p-5 flex items-center justify-center text-sm cursor-pointer hover:border-[#4a6cf7] hover:bg-indigo-50 hover:text-[#4a6cf7] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a6cf7] ${data.budgetRange === "$50k – $100k" ? "border-[#4a6cf7] bg-indigo-50 text-[#4a6cf7]" : "bg-white"}`}
                             >
                                 $50k – $100k
                             </button>
@@ -326,7 +326,7 @@ try {
                                 type='button'
                                 onClick={() => setdata((prev) => ({ ...prev, budgetRange: "Over $100k" }))}
                                 aria-pressed={data.budgetRange === "Over $100k"}
-                                className={`rounded-2xl border border-gray-200 p-5 flex items-center justify-center text-sm cursor-pointer hover:border-[#25d2be] hover:bg-teal-50 hover:text-[#25d2be] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#25d2be] ${data.budgetRange === "Over $100k" ? "border-[#25d2be] bg-teal-50 text-[#25d2be]" : "bg-white"}`}
+                                className={`rounded-2xl border border-gray-200 p-5 flex items-center justify-center text-sm cursor-pointer hover:border-[#4a6cf7] hover:bg-indigo-50 hover:text-[#4a6cf7] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a6cf7] ${data.budgetRange === "Over $100k" ? "border-[#4a6cf7] bg-indigo-50 text-[#4a6cf7]" : "bg-white"}`}
                             >
                                 Over $100k
                             </button>
@@ -367,7 +367,7 @@ try {
                         <button
                             type='submit'
                             disabled={submitting || usage.loading || atProjectLimit}
-                            className='flex items-center justify-center gap-2 rounded-xl bg-linear-to-br from-[#15ccbd] to-[#17b7d0] px-6 py-3.5 font-semibold text-white transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-60 sm:px-8'
+                            className='flex items-center justify-center gap-2 rounded-xl bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] px-6 py-3.5 font-semibold text-white transition-opacity hover:opacity-90 active:opacity-80 disabled:opacity-60 sm:px-8'
                         >
                             <p>{submitting ? "Creating..." : "Build My Business"}</p>
                             <p><MdOutlineArrowForward /></p>

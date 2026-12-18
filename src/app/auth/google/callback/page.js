@@ -76,14 +76,14 @@ export default function GoogleCallbackPage() {
             <p className="mt-3 text-sm text-slate-600">{error}</p>
             <a
               href="/auth/Login"
-              className="mt-6 inline-flex rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700"
+              className="mt-6 inline-flex rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
             >
               Return to login
             </a>
           </>
         ) : (
           <>
-            <div className="mx-auto size-8 animate-spin rounded-full border-4 border-slate-200 border-t-teal-600" />
+            <div className="mx-auto size-8 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-600" />
             <h1 className="mt-5 text-xl font-semibold">Signing you in…</h1>
             <p className="mt-2 text-sm text-slate-600">
               Just a moment while we open your workspace.

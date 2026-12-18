@@ -48,7 +48,7 @@ function SideNavBar({ setnavOpen, nav }) {
       expanded ? "" : "lg:justify-center lg:px-0"
     } ${
       active
-        ? "bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300"
+        ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
         : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
     }`;
   }
@@ -86,7 +86,7 @@ function SideNavBar({ setnavOpen, nav }) {
             <Link
               href="/app/Overview"
               onClick={closeOnMobile}
-              className="bg-linear-to-r from-teal-500 to-cyan-500 bg-clip-text text-2xl font-bold tracking-tight text-transparent"
+              className="bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-2xl font-bold tracking-tight text-transparent"
             >
               Xorvia
             </Link>

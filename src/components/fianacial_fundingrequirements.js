@@ -27,7 +27,7 @@ function Fianacial_fundingrequirements({ items = [] }) {
             <div className="w-full mt-2">
               <div className="w-full h-2 bg-gray-200 rounded-2xl">
                 <div
-                  className="h-2 rounded-2xl bg-[#0DB7BC]"
+                  className="h-2 rounded-2xl bg-[#4a6cf7]"
                   style={{ width: barWidth(item.amount, max) }}
                 />
               </div>
@@ -37,7 +37,7 @@ function Fianacial_fundingrequirements({ items = [] }) {
         <hr className="text-gray-300 mt-3 w-full" />
         <div className="flex justify-between items-center mt-2">
           <h1 className="font-bold">Total Required</h1>
-          <p className="font-bold text-lg text-[#0D9488]">{money(total, currency)}</p>
+          <p className="font-bold text-lg text-[#4a6cf7]">{money(total, currency)}</p>
         </div>
       </div>
     </div>

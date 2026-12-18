@@ -5,10 +5,10 @@ function Overviewcard({icon,status,percentage,description,bgcolor,color}) {
   return (
     <div className='h-auto w-auto bg-white rounded-2xl shadow-lg p-4'>
         <div className='flex justify-between'>
-            <div className={`bg-linear-to-br from-[#15ccbd] to-[#17b7d0] text-white rounded-xl p-3 ${bgcolor}`}>
+            <div className={`bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] text-white rounded-xl p-3 ${bgcolor}`}>
                 {icon}
             </div>
-            <div className={`bg-[#F0FDFA] rounded-full py-0.5 px-2 font-semibold text-[#0EB7B8] text-[13px] ${color}`}>
+            <div className={`bg-[#eef2ff] rounded-full py-0.5 px-2 font-semibold text-[#0EB7B8] text-[13px] ${color}`}>
                 {status}
             </div>  
     </div>

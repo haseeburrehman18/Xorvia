@@ -16,14 +16,14 @@ export default function CircularProgress({ percentage }) {
     {
       name: "progress",
       value: percentage,
-      fill: "#08B6CD",
+      fill: "#4a6cf7",
     },
   ];
 
   const chartConfig = {
     progress: {
       label: "Progress",
-      color: "#08B6CD",
+      color: "#4a6cf7",
     },
   };
 
@@ -49,7 +49,7 @@ export default function CircularProgress({ percentage }) {
 
         <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
 
-        <RadialBar dataKey="value" fill="#08B6CD" cornerRadius={12} />
+        <RadialBar dataKey="value" fill="#4a6cf7" cornerRadius={12} />
 
         <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
           <Label

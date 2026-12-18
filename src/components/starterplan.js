@@ -5,7 +5,7 @@ function Starterplan({ current, locked = false, onSelect, price = "$39" }) {
   return (
     <div className='relative min-h'>
         <div className='flex items-center justify-center absolute top-[-15] w-full '>
-        <span className='rounded-2xl bg-[#14B8A6]  py-1 px-5 text-white '>Most Popular</span>
+        <span className='rounded-2xl bg-[#4a6cf7]  py-1 px-5 text-white '>Most Popular</span>
         </div>  
         <div className='rounded-2xl border-2 border-[#2CBFAF] p-6 bg-white shadow-lg '>
             <div className=''>

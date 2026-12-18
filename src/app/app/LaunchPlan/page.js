@@ -64,7 +64,7 @@ function LaunchPlanPage({ startup }) {
   if (!plan) {
     return (
       <div className="p-5 bg-gray-100 min-h-screen">
-        <div className="p-5 border-3 border-[#BDF9EE] rounded-2xl bg-[#EEFDFC]">
+        <div className="p-5 border-3 border-[#dbe4ff] rounded-2xl bg-[#eef2ff]">
           <h1 className="text-2xl font-bold">Launch Date</h1>
           <p className="text-gray-500 text-[13px] pb-3 my-2">
             The launch plan will appear after it is generated.
@@ -77,7 +77,7 @@ function LaunchPlanPage({ startup }) {
   return (
     <div className="p-5 bg-gray-100 min-h-screen">
       <div className="">
-        <div className="p-5 border-3 border-[#BDF9EE] rounded-2xl bg-[#EEFDFC] flex justify-between items-center">
+        <div className="p-5 border-3 border-[#dbe4ff] rounded-2xl bg-[#eef2ff] flex justify-between items-center">
           <div>
             <h1 className="text-2xl font-bold">Launch Date</h1>
             <p className="text-gray-500 text-[13px] pb-3 my-2">
@@ -114,7 +114,7 @@ function LaunchPlanPage({ startup }) {
           </div>
           <div>
             <div className="flex flex-col justify-center items-center rounded-full h-25 w-25 bg-white shadow-lg">
-              <div className="text-3xl text-[#0D9488] font-bold text-[42px]">
+              <div className="text-3xl text-[#4a6cf7] font-bold text-[42px]">
                 <RiRocketLine />
               </div>
             </div>
@@ -166,7 +166,7 @@ function LaunchPlanPage({ startup }) {
             key={`${item.time}-${index}`}
           >
             <div className="flex items-center justify-center ">
-              <div className="whitespace-nowrap rounded-lg py-1 px-2 bg-[#F0FDFA] text-[#177D82] font-semibold mt-6 mb-14">
+              <div className="whitespace-nowrap rounded-lg py-1 px-2 bg-[#eef2ff] text-[#177D82] font-semibold mt-6 mb-14">
                 {item.time}
               </div>
             </div>

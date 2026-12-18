@@ -32,7 +32,7 @@ function Businessplancoststructure({ items = [] }) {
             <div className="w-full mt-2">
               <div className="w-full h-2 bg-gray-200 rounded-2xl">
                 <div
-                  className="h-2 rounded-2xl bg-[#0DB7BC]"
+                  className="h-2 rounded-2xl bg-[#4a6cf7]"
                   style={{ width: barWidth(item.amount, max) }}
                 />
               </div>
