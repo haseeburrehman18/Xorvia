@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { toast } from "sonner"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { signup } from "../lib/actions/auth"
 import { apiMessage, formatCurrency } from "../lib/format"
 import { useCurrency } from "../lib/useCurrency"
@@ -547,10 +547,12 @@ export default function SignupPage() {
   const passwordRef = useRef(null)
   const confirmRef = useRef(null)
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const googleSignup = searchParams.get("googlePlan") === "1"
 
   useEffect(() => {
-    nameRef.current?.focus()
-  }, [])
+    if (!googleSignup) nameRef.current?.focus()
+  }, [googleSignup])
 
   const reqState = REQUIREMENTS.map((r) => ({ ...r, ok: r.test(password) }))
   const allReqsMet = reqState.every((r) => r.ok)
@@ -671,7 +673,7 @@ export default function SignupPage() {
                 </div>
               </div>
 
-              {success ? (
+              {success || googleSignup ? (
                 <div
                   className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4"
                   role="dialog"
@@ -681,7 +683,9 @@ export default function SignupPage() {
                   <div className="w-full max-w-3xl rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
                     <div className="text-center">
                       <h2 id="signup-plan-title" className="text-2xl font-bold text-slate-900">
-                        Account created — choose your plan
+                        {googleSignup
+                          ? "Welcome to Xorvia — choose your plan"
+                          : "Account created — choose your plan"}
                       </h2>
                       <p className="mt-2 text-sm text-slate-500">
                         Select a plan to continue. You can change it later in Billing settings.

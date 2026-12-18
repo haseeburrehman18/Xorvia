@@ -18,6 +18,7 @@ export default function GoogleCallbackPage() {
     const params = new URLSearchParams(window.location.hash.slice(1));
     const accessToken = params.get("accessToken");
     const refreshToken = params.get("refreshToken");
+    const isNewUser = params.get("isNewUser") === "true";
     window.history.replaceState(null, "", window.location.pathname);
 
     if (!accessToken || !refreshToken) {
@@ -35,6 +36,11 @@ export default function GoogleCallbackPage() {
       .then(async (response) => {
         if (!response.ok) {
           throw new Error("We couldn't complete Google sign-in. Please try again.");
+        }
+
+        if (isNewUser) {
+          router.replace("/auth/Signup?googlePlan=1");
+          return;
         }
 
         let destination = "/main";
