@@ -111,7 +111,7 @@ function SubscriptionPage() {
           </div>
         </div>
       </div>
-      <div className="py-15 flex flex-col gap-2 justify-center items-center bg-linear-to-r from-[#15ccbd] to-[#17b7d0] w-full text-white">
+      <div className="py-15 flex flex-col gap-2 justify-center items-center bg-linear-to-r from-[#4a6cf7] to-[#9d6cff] w-full text-white">
         <h1 className="font-bold text-[22px]">Ready To Build Your Startup?</h1>
         <p className="text-sm text-white opacity-70 font-semibold ">
           Join thousands of founders who have turned their ideas into

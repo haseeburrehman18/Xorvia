@@ -19,17 +19,17 @@ function OrbitWorkflow() {
 
       {/* Rings */}
 
-      <div className="absolute inset-0 rounded-full border border-cyan-500/10" />
+      <div className="absolute inset-0 rounded-full border border-purple-500/10" />
 
-      <div className="absolute inset-[70px] rounded-full border border-cyan-500/10" />
+      <div className="absolute inset-[70px] rounded-full border border-purple-500/10" />
 
       {/* Center Glow */}
 
       <div className="absolute inset-0 flex items-center justify-center">
 
-        <div className="absolute w-[300px] h-[300px] bg-cyan-500/10 blur-[100px] rounded-full" />
+        <div className="absolute w-[300px] h-[300px] bg-purple-500/10 blur-[100px] rounded-full" />
 
-        <div className="w-28 h-28 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center font-bold text-xl">
+        <div className="w-28 h-28 rounded-full bg-gradient-to-r from-purple-400 to-blue-500 flex items-center justify-center font-bold text-xl">
           S
         </div>
 

@@ -19,21 +19,21 @@ function Scalingbyphases({phase,description,investmentprice,t1,t2,t3,t4}) {
       <div className='flex items-center'>
         <div className='w-[50%]'>
           <div className='flex items-center gap-2 my-2'>
-            <p className='text-[#39af84]'><MdOutlineCheckCircle /></p>
+            <p className='text-[#4a6cf7]'><MdOutlineCheckCircle /></p>
             <p className='text-sm text-gray-500 font-semibold'>{t1}</p>
           </div>
           <div className='flex items-center gap-2 my-2'>
-            <p className='text-[#39af84]'><MdOutlineCheckCircle /></p>
+            <p className='text-[#4a6cf7]'><MdOutlineCheckCircle /></p>
             <p className='text-sm text-gray-500 font-semibold'>{t2}</p>
           </div>
         </div>
         <div className='w-[50%]'>
           <div className='flex items-center gap-2 my-2'>
-            <p className='text-[#39af84]'><MdOutlineCheckCircle /></p>
+            <p className='text-[#4a6cf7]'><MdOutlineCheckCircle /></p>
             <p className='text-sm text-gray-500 font-semibold'>{t3}</p>
           </div>
           <div className='flex items-center gap-2 my-2'>
-            <p className='text-[#39af84]'><MdOutlineCheckCircle /></p>
+            <p className='text-[#4a6cf7]'><MdOutlineCheckCircle /></p>
             <p className='text-sm text-gray-500 font-semibold'>{t4}</p>
           </div>
         </div>

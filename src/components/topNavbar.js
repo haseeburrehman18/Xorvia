@@ -87,7 +87,7 @@ function TopNavbar({ tooglenav }) {
 
       <DropdownMenu>
         <DropdownMenuTrigger className="flex items-center gap-2 rounded-full outline-none">
-          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-teal-50 font-sans text-sm font-semibold text-teal-700 ring-1 ring-teal-100 dark:bg-teal-500/15 dark:text-teal-300 dark:ring-teal-500/20">
+          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-indigo-50 font-sans text-sm font-semibold text-indigo-700 ring-1 ring-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/20">
             {avatar ? (
               <Image
                 src={avatar}

@@ -20,7 +20,7 @@ export default function WebsitePage() {
             <p className="mt-3 text-slate-600">
               Website building is available on Plus and Pro plans. Upgrade to unlock it when the module is available.
             </p>
-            <Link href="/app/Subscription" className="mt-6 inline-flex rounded-lg bg-teal-600 px-5 py-3 font-semibold text-white hover:bg-teal-700">
+            <Link href="/app/Subscription" className="mt-6 inline-flex rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700">
               Upgrade to unlock
             </Link>
           </>

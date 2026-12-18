@@ -116,10 +116,10 @@ function FinancialsPage() {
 
   if (!startup) {
     return (
-      <section className="m-5 rounded-2xl border border-teal-100 bg-white p-8 text-center shadow-sm">
+      <section className="m-5 rounded-2xl border border-indigo-100 bg-white p-8 text-center shadow-sm">
         <h1 className="text-xl font-bold text-slate-900">Create a startup to build financials</h1>
         <p className="mt-2 text-sm text-gray-500">Your financial plan will be available as soon as you create a startup.</p>
-        <Link href="/main" className="mt-5 inline-flex rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700">Create your startup</Link>
+        <Link href="/main" className="mt-5 inline-flex rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700">Create your startup</Link>
       </section>
     );
   }
@@ -149,7 +149,7 @@ function FinancialsPage() {
           type="button"
           onClick={generatePlan}
           disabled={generating}
-          className="mt-5 rounded-xl bg-teal-600 px-5 py-3 font-semibold text-white disabled:opacity-60"
+          className="mt-5 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white disabled:opacity-60"
         >
           {generating ? "Generating..." : "Generate financial plan"}
         </button>
@@ -213,7 +213,7 @@ function FinancialsPage() {
             {revenueStreams.map((item, index) => (
               <article key={`${item.name}-${index}`} className="rounded-xl border p-4">
                 <h3 className="font-semibold">{item.name}</h3>
-                <p className="mt-2 text-2xl font-bold text-teal-700">{item.percent}%</p>
+                <p className="mt-2 text-2xl font-bold text-indigo-700">{item.percent}%</p>
                 <p className="font-semibold">{formatCurrency(item.amount, "PKR", currency)}</p>
                 <p className="mt-1 text-sm text-gray-500">{item.note}</p>
               </article>
@@ -235,7 +235,7 @@ function FinancialsPage() {
                   labelFormatter={(month) => `Month ${month}`}
                   formatter={(value) => formatCurrency(Number(value), "PKR", currency)}
                 />
-                <Line type="monotone" dataKey="value" name="Revenue" stroke="#0d9488" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="value" name="Revenue" stroke="#4a6cf7" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

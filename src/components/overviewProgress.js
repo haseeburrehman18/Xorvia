@@ -15,7 +15,7 @@ function OverviewProgress({name,per}) {
                         </div>
                         <div className='w-full mt-2'>
                             <div className=' h-2 bg-gray-200 rounded-2xl' style={{width:`${per}%`}}>
-                                <div className={`h-2 rounded-2xl ${per<=33 ?"bg-[#ed1b1b]" : per>33 && per<=66 ?"bg-[#da5b25]":"bg-[#0DB7BC]"}`}>
+                                <div className={`h-2 rounded-2xl ${per<=33 ?"bg-[#ed1b1b]" : per>33 && per<=66 ?"bg-[#da5b25]":"bg-[#4a6cf7]"}`}>
                                 </div>
                             </div>
                         </div>

@@ -5,7 +5,7 @@ function Executivesummary({ summary }) {
   return (
     <div className='p-5 rounded-xl bg-white mt-7'>
       <div className='flex gap-2'>
-        <div className='p-3 text-white rounded-xl bg-linear-to-br from-[#15ccbd] to-[#17b7d0]'>
+        <div className='p-3 text-white rounded-xl bg-linear-to-br from-[#4a6cf7] to-[#9d6cff]'>
           <GrDocumentText />
         </div>
         <div className='text-2xl font-bold '>Executive Summary</div>

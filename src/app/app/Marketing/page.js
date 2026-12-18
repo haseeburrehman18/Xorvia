@@ -22,11 +22,11 @@ const channelStyles = [
   { test: /facebook/i, icon: <GrFacebookOption />, color: "from-blue-400" },
   { test: /email/i, icon: <MdOutlineMail />, color: "from-green-500" },
   { test: /content|seo|blog|search/i, icon: <MdOutlineContentPasteSearch />, color: "from-orange-500" },
-  { test: /web|site/i, icon: <PiGoogleChromeLogo />, color: "from-cyan-500" },
+  { test: /web|site/i, icon: <PiGoogleChromeLogo />, color: "from-purple-500" },
 ];
 
 const fallback = [
-  { icon: <TbSpeakerphone />, color: "from-[#15ccbd]" },
+  { icon: <TbSpeakerphone />, color: "from-[#4a6cf7]" },
   { icon: <PiInstagramLogoBold />, color: "from-[#ff5bfc]" },
   { icon: <BsGoogle />, color: "from-blue-400" },
 ];

@@ -23,9 +23,9 @@ const STYLES = `
     --xv-ink-2: #6b6785;
     --xv-field: #f6f5fb;
     --xv-field-line: #dcd8ee;
-    --xv-brand: #5b21d9;
-    --xv-brand-2: #6d3df0;
-    --xv-link: #4a1fe0;
+    --xv-brand: #4a6cf7;
+    --xv-brand-2: #9d6cff;
+    --xv-link: #4a6cf7;
     --xv-error: #d6336c;
     --xv-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
@@ -62,9 +62,9 @@ const STYLES = `
     padding: 0;
     font-family: var(--xv-font);
     background:
-      radial-gradient(60% 50% at 8% 0%, #d7cdfb 0%, transparent 70%),
-      radial-gradient(60% 55% at 100% 100%, #c3b3f6 0%, transparent 70%),
-      linear-gradient(135deg, #cfc4f8 0%, #e3dcfb 50%, #c9bdf6 100%);
+      radial-gradient(60% 50% at 8% 0%, #dbe4ff 0%, transparent 70%),
+      radial-gradient(60% 55% at 100% 100%, #ede9fe 0%, transparent 70%),
+      linear-gradient(135deg, #dbe4ff 0%, #eef2ff 50%, #ede9fe 100%);
   }
 
   /* ── Card shell ── */
@@ -94,8 +94,8 @@ const STYLES = `
     padding: 2rem 1.5rem 15rem;
     color: #fff;
     background:
-      radial-gradient(90% 60% at 95% 100%, rgba(124, 80, 255, 0.35), transparent 65%),
-      linear-gradient(160deg, #1c1146 0%, #130a36 55%, #0c0624 100%);
+      radial-gradient(90% 60% at 95% 100%, rgba(157, 108, 255, 0.35), transparent 65%),
+      linear-gradient(160deg, #090a0f 0%, #111827 55%, #3d5ee8 100%);
   }
   @media (min-width: 960px) {
     .xv-left {
@@ -128,7 +128,7 @@ const STYLES = `
   .xv-lead {
     margin: 0 0 2.25rem; max-width: 30rem;
     font-size: 1.1rem; line-height: 1.55;
-    color: #bfaef5;
+    color: #c7d2fe;
   }
 
   .xv-features { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
@@ -137,9 +137,9 @@ const STYLES = `
     width: 50px; height: 50px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     border-radius: 0.8rem;
-    color: #c4b0ff;
-    background: rgba(124, 92, 255, 0.22);
-    border: 1px solid rgba(167, 139, 250, 0.22);
+    color: #c7d2fe;
+    background: rgba(74, 108, 247, 0.22);
+    border: 1px solid rgba(124, 108, 255, 0.22);
   }
 
   /* ── Right: form panel ── */
@@ -156,11 +156,11 @@ const STYLES = `
   }
   .xv-curve-a {
     top: -150px; right: -160px; width: 380px; height: 380px;
-    background: linear-gradient(135deg, #ece6ff 0%, #f6f2ff 70%, rgba(252,252,255,0) 100%);
+    background: linear-gradient(135deg, #eef2ff 0%, #f8f7ff 70%, rgba(252,252,255,0) 100%);
   }
   .xv-curve-b {
     top: -210px; right: -90px; width: 400px; height: 400px;
-    background: linear-gradient(160deg, #e1d8fd 0%, rgba(239,233,255,0) 70%);
+    background: linear-gradient(160deg, #dbe4ff 0%, rgba(237,233,254,0) 70%);
     opacity: 0.8;
   }
 
@@ -205,7 +205,7 @@ const STYLES = `
   .xv-input:focus {
     border-color: var(--xv-brand-2);
     background: #fff;
-    box-shadow: 0 0 0 4px rgba(109, 61, 240, 0.14);
+    box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.14);
   }
   .xv-input[aria-invalid="true"] { border-color: var(--xv-error); }
   .xv-input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(214, 51, 108, 0.14); }
@@ -227,7 +227,7 @@ const STYLES = `
     color: #5a5675;
     transition: background 0.15s, color 0.15s;
   }
-  .xv-eye:hover { background: rgba(109, 61, 240, 0.08); color: var(--xv-link); }
+  .xv-eye:hover { background: rgba(74, 108, 247, 0.08); color: var(--xv-link); }
 
   .xv-forgot {
     border: none; background: none; padding: 0.2rem 0; cursor: pointer;
@@ -244,12 +244,12 @@ const STYLES = `
     font-family: var(--xv-font); font-size: 1.15rem; font-weight: 700;
     color: #fff;
     background: linear-gradient(90deg, var(--xv-brand) 0%, var(--xv-brand-2) 100%);
-    box-shadow: 0 14px 30px -12px rgba(91, 33, 217, 0.6);
+    box-shadow: 0 14px 30px -12px rgba(74, 108, 247, 0.6);
     transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
   }
   .xv-submit:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 18px 36px -12px rgba(91, 33, 217, 0.7);
+    box-shadow: 0 18px 36px -12px rgba(74, 108, 247, 0.7);
     filter: brightness(1.06);
   }
   .xv-submit:active:not(:disabled) { transform: translateY(0); }
@@ -283,8 +283,8 @@ const STYLES = `
     text-decoration: none;
   }
   .xv-oauth-btn:hover {
-    border-color: #b9aaf0;
-    box-shadow: 0 10px 24px -14px rgba(91, 33, 217, 0.5);
+    border-color: #c7d2fe;
+    box-shadow: 0 10px 24px -14px rgba(74, 108, 247, 0.5);
     transform: translateY(-1px);
   }
 
@@ -316,7 +316,7 @@ const STYLES = `
     outline-offset: 2px;
     border-radius: 0.5rem;
   }
-  .xv-left a:focus-visible { outline-color: #c4b0ff; }
+  .xv-left a:focus-visible { outline-color: #c7d2fe; }
 `
 
 // ─── Icons ───────────────────────────────────────────────────────────────────
@@ -364,7 +364,7 @@ const ArrowIcon = () => (
 )
 
 const CheckIcon = () => (
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5b21d9" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4a6cf7" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <polyline points="20 6 9 17 4 12" />
   </svg>
 )

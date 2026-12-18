@@ -19,9 +19,9 @@ function Fiancial_pricingstrategy({title,fee_rate,amount,service_premium,amount_
                     <p className='font-semibold text-gray-500'>{premium_subscription}</p>
                     <p className='font-bold'>{amount_3}</p>
                 </div>
-                <div className='p-3 bg-[#F0FDFA] border border-[#BEF9ED] flex justify-between rounded-lg items-center'>
-                    <p className='text-[#3F9FA9] font-bold'>{average}</p>
-                    <p className='text-[#2d8d98] font-bold'>{amount_of_avg}</p>
+                <div className='p-3 bg-[#eef2ff] border border-[#c7d2fe] flex justify-between rounded-lg items-center'>
+                    <p className='text-[#4a6cf7] font-bold'>{average}</p>
+                    <p className='text-[#4a6cf7] font-bold'>{amount_of_avg}</p>
                 </div>
             </div>
         </div>

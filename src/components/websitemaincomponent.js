@@ -61,7 +61,7 @@ function Websitemaincomponent({
             <button
               type="button"
               onClick={onPreview}
-              className="flex items-center gap-1.5 rounded-lg border bg-linear-to-br from-[#15ccbd] to-[#17b7d0] px-6 py-3 font-semibold text-white"
+              className="flex items-center gap-1.5 rounded-lg border bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] px-6 py-3 font-semibold text-white"
             >
               <RiEyeLine />
               Preview Page

@@ -185,9 +185,12 @@ table {
 
 .dark [class~="bg-green-50"],
 .dark [class~="bg-emerald-50"],
-.dark [class~="bg-lime-50"],
-.dark [class~="bg-teal-50"] {
+.dark [class~="bg-lime-50"] {
   background-color: rgb(20 184 166 / 12%) !important;
+}
+
+.dark [class~="bg-indigo-50"] {
+  background-color: rgb(74 108 247 / 12%) !important;
 }
 
 .dark [class*="bg-[#F0FDF4]"] {
@@ -200,8 +203,8 @@ table {
   background-color: #1e293b !important;
 }
 
-.dark [class*="bg-[#EEFDFD]"] {
-  background-color: rgb(20 184 166 / 12%) !important;
+.dark [class*="bg-[#eef2ff]"] {
+  background-color: rgb(74 108 247 / 12%) !important;
 }
 
 .dark [class*="bg-[#FBF3FB]"] {
@@ -238,14 +241,17 @@ table {
 }
 
 .dark [class~="text-green-700"],
-.dark [class~="text-emerald-700"],
-.dark [class~="text-teal-700"] {
+.dark [class~="text-emerald-700"] {
   color: #5eead4 !important;
+}
+
+.dark [class~="text-indigo-700"] {
+  color: #a5b4fc !important;
 }
 
 .dark [class~="border-gray-200"],
 .dark [class~="border-gray-300"],
-.dark [class~="border-teal-100"],
+.dark [class~="border-indigo-100"],
 .dark [class~="border-emerald-200"] {
   border-color: #334155 !important;
 }
@@ -253,7 +259,7 @@ table {
 .dark .app-shell button:focus-visible,
 .dark .app-shell a[role="button"]:focus-visible,
 .dark .app-shell [data-slot="button"]:focus-visible {
-  outline: 2px solid #2dd4bf;
+  outline: 2px solid #4a6cf7;
   outline-offset: 3px;
 }
 

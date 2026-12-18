@@ -37,7 +37,7 @@ function BusinessPlanPage({ plan, name }) {
   return (
     <div className="p-5 min-h-screen">
       <div className="flex items-center justify-end">
-        <button type="button" onClick={downloadPdf} className="flex items-center gap-1.5 py-3 px-6 bg-linear-to-br from-[#15ccbd] to-[#17b7d0] text-white font-semibold rounded-xl border">
+        <button type="button" onClick={downloadPdf} className="flex items-center gap-1.5 py-3 px-6 bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] text-white font-semibold rounded-xl border">
           <div className="font-bold text-md">
             <RiDownloadLine />
           </div>
@@ -72,7 +72,7 @@ function BusinessPlanPage({ plan, name }) {
           {solutions.map((item) => (
             <div key={item.title} className="p-3 bg-[#F9FAFB] rounded-2xl flex">
               <div className="p-3">
-                <p className="bg-linear-to-br from-[#15ccbd] to-[#17b7d0] h-9 p-2.5 rounded-md w-9 text-white text-md font-bold">
+                <p className="bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] h-9 p-2.5 rounded-md w-9 text-white text-md font-bold">
                   <HiCheck />
                 </p>
               </div>
@@ -92,9 +92,9 @@ function BusinessPlanPage({ plan, name }) {
           <div className="text-2xl font-bold">Market Opportunity</div>
         </div>
         <div className="mt-4 grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
-          <div className="bg-[#EEFDFD] rounded-2xl p-4 border border-[#aff0ea]">
+          <div className="bg-[#eef2ff] rounded-2xl p-4 border border-[#c7d2fe]">
             <div className="my-2 font-bold">Total Addressable Market</div>
-            <div className="text-[26px] font-bold text-[#0D9488]">{plan?.tam || "—"}</div>
+            <div className="text-[26px] font-bold text-[#4a6cf7]">{plan?.tam || "—"}</div>
             <div className="text-sm text-gray-500">{plan?.tamDescription}</div>
           </div>
           <div className="bg-[#FBF3FB] rounded-2xl p-4 border border-[#dbc9eb]">
@@ -114,7 +114,7 @@ function BusinessPlanPage({ plan, name }) {
         <div className="mt-4 grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-4">
           {revenue.map((item) => (
             <div key={item.name} className="bg-[#F9FAFB] flex flex-col items-center rounded-2xl p-4">
-              <div className="text-[26px] font-bold text-[#0D9488]">{item.percent}%</div>
+              <div className="text-[26px] font-bold text-[#4a6cf7]">{item.percent}%</div>
               <div className="my-2 font-bold">{item.name}</div>
               <div className="text-sm text-gray-500">{item.note}</div>
             </div>

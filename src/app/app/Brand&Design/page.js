@@ -27,8 +27,8 @@ import Link from "next/link";
 
 const voiceIcons = [
   { icon: <RiLeafLine />, color: "from-green-500" },
-  { icon: <GoShieldCheck />, color: "from-teal-500" },
-  { icon: <IoFlashOutline />, color: "from-cyan-500" },
+  { icon: <GoShieldCheck />, color: "from-indigo-500" },
+  { icon: <IoFlashOutline />, color: "from-purple-500" },
   { icon: <FaRegHeart />, color: "from-pink-500" },
 ];
 
@@ -125,7 +125,7 @@ function BrandPage({ startup, reload, user }) {
     <div className="w-full bg-gray-50 p-5 sm:p-8 ">
       <div className="mb-6 flex flex-wrap items-center justify-end">
         <div className="flex w-full items-end justify-end md:block md:w-auto">
-          <button type="button" onClick={downloadKit} className="cursor-pointer  bg-linear-to-r p-4 gap-3 from-teal-500 to-cyan-500 rounded-2xl font-semibold text-white flex justify-center items-center">
+          <button type="button" onClick={downloadKit} className="cursor-pointer  bg-linear-to-r p-4 gap-3 from-indigo-500 to-purple-500 rounded-2xl font-semibold text-white flex justify-center items-center">
             <RiDownloadLine />
             Download Brand kit
           </button>
@@ -143,7 +143,7 @@ function BrandPage({ startup, reload, user }) {
             <Card
               key={idx}
               onClick={() => chooseName(item.title)}
-              className={`py-5  sm:p-6  cursor-pointer  transition-all  border-2 border-gray-200 ease-in-out   ${item.active ? "bg-teal-50  border-teal-500  " : "   hover:border-teal-300"}`}
+              className={`py-5  sm:p-6  cursor-pointer  transition-all  border-2 border-gray-200 ease-in-out   ${item.active ? "bg-indigo-50  border-indigo-500  " : "   hover:border-indigo-300"}`}
             >
               <CardHeader>
                 <CardTitle className={"text-xl font-bold text-gray-900 mb-2 "}>
@@ -152,7 +152,7 @@ function BrandPage({ startup, reload, user }) {
                 <CardDescription>{item.desc}</CardDescription>
                 <CardAction>
                   {item.active && (
-                    <IoCheckmarkCircle className="text-teal-500 size-6" />
+                    <IoCheckmarkCircle className="text-indigo-500 size-6" />
                   )}
                 </CardAction>
               </CardHeader>
@@ -160,7 +160,7 @@ function BrandPage({ startup, reload, user }) {
           ))}
         </CardContent>
         <CardFooter className={"border-0 bg-white"}>
-          <button type="button" disabled={Boolean(busy)} onClick={() => regenerate("names")} className="whitespace-nowrap text-teal-500 px-4 py-2 font-medium transition-all cursor-pointer flex justify-between items-center gap-2 hover:bg-teal-50 rounded-lg">
+          <button type="button" disabled={Boolean(busy)} onClick={() => regenerate("names")} className="whitespace-nowrap text-indigo-500 px-4 py-2 font-medium transition-all cursor-pointer flex justify-between items-center gap-2 hover:bg-indigo-50 rounded-lg">
             <RiRefreshLine />
             {busy === "names" ? "Generating..." : "Generate More Options"}
           </button>
@@ -183,7 +183,7 @@ function BrandPage({ startup, reload, user }) {
                 type="button"
                 disabled={Boolean(busy)}
                 onClick={() => regenerate("brand")}
-                className="mt-4 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {busy === "brand" ? "Generating brand..." : "Generate brand identity"}
               </button>
@@ -227,7 +227,7 @@ function BrandPage({ startup, reload, user }) {
                 type="button"
                 disabled={Boolean(busy)}
                 onClick={() => regenerate("logo")}
-                className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <RiRefreshLine />
                 {busy === "logo"
@@ -238,9 +238,9 @@ function BrandPage({ startup, reload, user }) {
               </button>
             </div>
           ) : (
-            <div className="rounded-xl bg-teal-50 p-5">
+            <div className="rounded-xl bg-indigo-50 p-5">
               <p className="text-sm text-slate-700">Logo generation is available on Starter and Pro plans.</p>
-              <Link href="/app/Subscription" className="mt-3 inline-flex rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">
+              <Link href="/app/Subscription" className="mt-3 inline-flex rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
                 Upgrade to unlock
               </Link>
             </div>
