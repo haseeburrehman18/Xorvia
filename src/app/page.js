@@ -918,7 +918,7 @@ export default function Page() {
       >
         <Link
           href="#top"
-          className="flex items-center gap-[0.4rem] f-display font-semibold text-[1.4rem] tracking-[-0.01em] text-[rgb(var(--ink))] max-[480px]:text-[1rem] max-[480px]:gap-[0.3rem]"
+          className="flex items-center f-display font-semibold text-[1.4rem] tracking-[-0.01em] text-[rgb(var(--ink))] max-[480px]:text-[1rem] max-[480px]:gap-[0.3rem]"
         >
           <Image
             src="/images/logo.png"
@@ -926,9 +926,9 @@ export default function Page() {
             width={30}
             height={30}
             priority
-            className="w-[30px] h-[30px] object-contain [filter:drop-shadow(0_0_6px_rgba(124,108,255,0.3))] max-[480px]:w-[24px] max-[480px]:h-[24px]"
+            className="w-[30px] h-[30px]  object-contain [filter:drop-shadow(0_0_6px_rgba(124,108,255,0.3))] max-[480px]:w-[24px] max-[480px]:h-[24px]"
           />
-          <span>Xorvia</span>
+          <span  className='bg-linear-to-r  from-indigo-500 to-purple-500 bg-clip-text text-transparent'>orvia</span>
         </Link>
         <nav className="flex gap-8 max-[768px]:hidden" aria-label="Primary">
           {NAV_LINKS.map(([href, label]) => (
@@ -1445,7 +1445,7 @@ const PLANS = [
   {
     name: 'Plus',
     desc: 'For serious founders ready to launch.',
-    price: '$39',
+    price: '$9',
     cta: 'Upgrade to Plus',
     featured: true,
     feats: [
@@ -1461,7 +1461,7 @@ const PLANS = [
   {
     name: 'Pro',
     desc: 'For agencies and serial entrepreneurs.',
-    price: '$99',
+    price: '$39',
     cta: 'Upgrade to Pro',
     featured: false,
     feats: [

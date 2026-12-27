@@ -1,22 +1,25 @@
-import React from 'react'
-import { FiCheck } from 'react-icons/fi';
-import { TiTickOutline } from "react-icons/ti";
-function Overviewcard({icon,status,percentage,description,bgcolor,color}) {
+import React from "react";
+
+function Overviewcard({ icon, status, percentage, description, bgcolor, color, onClick }) {
+  const Tag = onClick ? "button" : "div";
   return (
-    <div className='h-auto w-auto bg-white rounded-2xl shadow-lg p-4'>
-        <div className='flex justify-between'>
-            <div className={`bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] text-white rounded-xl p-3 ${bgcolor}`}>
-                {icon}
-            </div>
-            <div className={`bg-[#eef2ff] rounded-full py-0.5 px-2 font-semibold text-[#0EB7B8] text-[13px] ${color}`}>
-                {status}
-            </div>  
-    </div>
-            <div className='pt-4'>
-                <p className='text-2xl font-bold'>{percentage}</p>
-                <p className='text-gray-500 font-semibold py-1 text-sm'>{description}</p>
-            </div>
+    <Tag
+      type={onClick ? "button" : undefined}
+      onClick={onClick}
+      className="group w-full rounded-2xl border border-slate-100 bg-white p-4 text-left transition hover:border-indigo-300 hover:shadow-lg motion-safe:hover:-translate-y-1"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className={`rounded-xl bg-linear-to-br p-3 text-white ${bgcolor || "from-[#4a6cf7] to-[#9d6cff]"}`}>
+          {icon}
         </div>
-  )
+        <div className={`rounded-full bg-slate-50 px-2.5 py-1 text-xs font-semibold ${color || "text-[#0E8F90]"}`}>
+          {status}
+        </div>
+      </div>
+      <p className="pt-4 text-2xl font-bold text-slate-900">{percentage}</p>
+      <p className="pt-1 text-sm text-slate-500">{description}</p>
+    </Tag>
+  );
 }
-export default Overviewcard
+
+export default Overviewcard;

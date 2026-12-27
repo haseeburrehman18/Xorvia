@@ -1,41 +1,58 @@
 "use client";
 import React, { useState } from "react";
-import Freeplan from "../../../components/freeplan";
-import Starterplan from "../../../components/starterplan";
-import Proplan from "../../../components/proplan";
+import { ChevronDown, ShieldCheck, Zap } from "lucide-react";
+import PlanCards, { PLAN_RANK } from "../../../components/plans/PlanCards";
 import { useStartup } from "../../../components/StartupProvider";
 import { api } from "../../../lib/api";
 import { apiMessage } from "../../../lib/format";
 import { toast } from "sonner";
-import { formatCurrency } from "../../../lib/format";
-import { useCurrency } from "../../../lib/useCurrency";
 import { beginCheckout, normalizePlan } from "../../../lib/billing";
 
+const FAQS = [
+  {
+    q: "Can I switch plans anytime?",
+    a: "You can upgrade from this page whenever you like. Manage billing details or cancel in the Stripe billing portal.",
+  },
+  {
+    q: "Is there a free trial?",
+    a: "The Free plan has no time limit and needs no payment. Paid plans start after checkout is completed.",
+  },
+  {
+    q: "What payment methods do you accept?",
+    a: "Available methods are shown in Stripe Checkout and depend on your location.",
+  },
+  {
+    q: "Can I get a refund?",
+    a: "Contact support if you need help with a billing issue and we will look into it.",
+  },
+  {
+    q: "Do you offer annual discounts?",
+    a: "Paid subscriptions are billed monthly for now.",
+  },
+];
+
 function SubscriptionPage() {
-  const currency = useCurrency();
   const { user, reload } = useStartup();
   const [saving, setSaving] = useState("");
   const current = normalizePlan(user?.plan || "FREE");
-  const planRank = { FREE: 0, PLUS: 1, PRO: 2 };
 
   async function choose(plan) {
     const target = normalizePlan(plan);
     if (saving || target === current) return;
-    if ((planRank[target] ?? 0) < (planRank[current] ?? 0)) {
+    if ((PLAN_RANK[target] ?? 0) < (PLAN_RANK[current] ?? 0)) {
       toast.error("You can only move to the same or a higher plan.");
       return;
     }
     setSaving(plan);
     try {
-      if (plan === "FREE") {
-        if (current === "FREE") return;
+      if (target === "FREE") {
         const response = await api.post("/billing/portal", {
           returnUrl: `${window.location.origin}/app/setting?tab=billing`,
         });
         if (response.data?.url) window.location.assign(response.data.url);
         else throw new Error("Stripe did not return a billing link");
       } else {
-        const result = await beginCheckout(plan);
+        const result = await beginCheckout(target);
         if (result?.updated) {
           await reload();
           if (!result.confirmed) throw new Error("Stripe has not confirmed the upgrade.");
@@ -56,72 +73,65 @@ function SubscriptionPage() {
   }
 
   return (
-    <div data-currency={currency}>
-      <div className="px-5 py-8 sm:px-7 lg:px-10">
-        <div className="flex flex-col gap-2 justify-center items-center">
-          <h1 className="font-bold text-[34px]">Simple, Transparent Pricing</h1>
-          <p className="text-sm text-gray-500 font-semibold ">
-            Choose the plan that fits your startup journey. No hidden fees,
-            cancel anytime.
+    <div>
+      <div className="px-5 py-10 sm:px-7 lg:px-10">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700">
+            <Zap size={13} aria-hidden /> Pricing
+          </span>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Simple, transparent pricing
+          </h1>
+          <p className="mt-3 text-base text-gray-500">
+            Choose the plan that fits your startup journey. No hidden fees, cancel anytime.
           </p>
         </div>
-        <div className="mt-10 grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          <Freeplan current={current === "FREE"} locked={planRank.FREE < planRank[current]} onSelect={() => choose("FREE")} price={formatCurrency(0, "USD", currency)} />
-          <Starterplan
-            current={current === "PLUS"}
-            locked={planRank.PLUS < planRank[current]}
-            onSelect={() => choose("STARTER")}
-            price={formatCurrency(39, "USD", currency)}
-          />
-          <Proplan current={current === "PRO"} locked={planRank.PRO < planRank[current]} onSelect={() => choose("PRO")} price={formatCurrency(99, "USD", currency)} />
+
+        <div className="mx-auto mt-12 max-w-6xl">
+          <PlanCards current={current} savingPlan={saving} onSelect={choose} />
+          <p className="mt-8 flex items-center justify-center gap-2 text-sm text-gray-500">
+            <ShieldCheck size={16} className="text-indigo-600" aria-hidden />
+            Secure checkout and subscription management by Stripe.
+          </p>
         </div>
-        <h1 className="flex justify-center items-center font-bold  text-[24px] my-10">
-          Frequently Asked Questions
-        </h1>
-        <div className="grid grid-rows-5 gap-5 justify-center mb-10">
-          <div className="rounded-lg p-4 bg-[#ebf0f5]">
-            <h1 className="font-bold">Can i switch plans anytime?</h1>
-            <p className="font-semibold text-gray-500 text-sm mt-1.5">
-              Upgrade from this page. Manage billing details or cancel in the Stripe billing portal.
-            </p>
+
+        <section className="mx-auto mt-16 max-w-3xl" aria-labelledby="faq-title">
+          <h2 id="faq-title" className="text-center text-2xl font-bold">
+            Frequently asked questions
+          </h2>
+          <div className="mt-6 space-y-3">
+            {FAQS.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl border border-gray-200 bg-white px-5 py-4 transition-shadow open:shadow-md"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                  {item.q}
+                  <ChevronDown
+                    size={18}
+                    className="shrink-0 text-gray-400 transition-transform duration-300 group-open:rotate-180"
+                    aria-hidden
+                  />
+                </summary>
+                <p className="mt-3 text-sm leading-6 text-gray-500">{item.a}</p>
+              </details>
+            ))}
           </div>
-          <div className="rounded-lg p-4 bg-[#ebf0f5]">
-            <h1 className="font-bold">Is there a free trial?</h1>
-            <p className="font-semibold text-gray-500 text-sm mt-1.5">
-              The Free plan is available without payment. Paid plans start after checkout is completed.
-            </p>
-          </div>
-          <div className="rounded-lg p-4 bg-[#ebf0f5]">
-            <h1 className="font-bold">What payment method do you accept?</h1>
-            <p className="font-semibold text-gray-500 text-sm mt-1.5">
-              Available payment methods are shown in Stripe Checkout and depend on your location.
-            </p>
-          </div>
-          <div className="rounded-lg p-4 bg-[#ebf0f5]">
-            <h1 className="font-bold">Can i get a refund?</h1>
-            <p className="font-semibold text-gray-500 text-sm mt-1.5">
-              Contact support if you need help with a billing issue.
-            </p>
-          </div>
-          <div className="rounded-lg p-4 bg-[#ebf0f5]">
-            <h1 className="font-bold">Do you offers discount for annual plans?</h1>
-            <p className="font-semibold text-gray-500 text-sm mt-1.5">
-              Paid subscriptions are billed monthly.
-            </p>
-          </div>
-        </div>
+        </section>
       </div>
-      <div className="py-15 flex flex-col gap-2 justify-center items-center bg-linear-to-r from-[#4a6cf7] to-[#9d6cff] w-full text-white">
-        <h1 className="font-bold text-[22px]">Ready To Build Your Startup?</h1>
-        <p className="text-sm text-white opacity-70 font-semibold ">
-          Join thousands of founders who have turned their ideas into
-          successful businesses
+
+      <div className="flex w-full flex-col items-center justify-center gap-2 bg-linear-to-r from-[#4a6cf7] to-[#9d6cff] px-5 py-14 text-center text-white">
+        <h2 className="text-2xl font-bold">Ready to build your startup?</h2>
+        <p className="max-w-md text-sm text-white/80">
+          Join founders who turned their ideas into launch-ready businesses.
         </p>
         <button
-          className="px-5 py-2 rounded-lg bg-white font-semibold text-[#21A09B] text-md mt-5 shadow-lg"
-          onClick={() => choose("STARTER")}
+          type="button"
+          onClick={() => choose("PLUS")}
+          disabled={Boolean(saving) || PLAN_RANK[current] >= PLAN_RANK.PLUS}
+          className="xb mt-5 bg-white text-[#3b4fb8] shadow-lg hover:shadow-xl"
         >
-          Choose Starter
+          {PLAN_RANK[current] >= PLAN_RANK.PLUS ? "You're on a paid plan" : "Choose Starter"}
         </button>
       </div>
     </div>

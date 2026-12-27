@@ -1,122 +1,68 @@
 "use client";
 import React from "react";
-import {
-  RiMenuFold2Line,
-  RiMenuFoldLine,
-  RiPriceTag3Line,
-  RiRocketLine,
-  RiLayoutLine,
-} from "react-icons/ri";
+import Link from "next/link";
+import { RiPriceTag3Line, RiRocketLine, RiLayoutLine } from "react-icons/ri";
 import { MdOutlineColorLens, MdOutlineDashboard } from "react-icons/md";
 import { TbSpeakerphone } from "react-icons/tb";
 import { CgLoadbarSound } from "react-icons/cg";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { FiSearch } from "react-icons/fi";
 import { GrDocumentText } from "react-icons/gr";
 import { BiLineChart } from "react-icons/bi";
 import { IoSettingsOutline } from "react-icons/io5";
+import AppSidebar from "./layout/AppSidebar";
+import { useStartup } from "./StartupProvider";
 
-const items = [
-  { icon: MdOutlineDashboard, label: "Overview", page: "/app/Overview" },
-  { icon: FiSearch, label: "Idea Validation", page: "/app/IdeaValidation" },
-  { icon: GrDocumentText, label: "Business Plan", page: "/app/Businessplan" },
-  { icon: MdOutlineColorLens, label: "Brand & Design", page: "/app/Brand&Design" },
-  { icon: BiLineChart, label: "Financials", page: "/app/Financials" },
-  { icon: RiLayoutLine, label: "Website", page: "/app/Website" },
-  { icon: TbSpeakerphone, label: "Marketing", page: "/app/Marketing" },
-  { icon: RiRocketLine, label: "Launch Plan", page: "/app/LaunchPlan" },
-  { icon: CgLoadbarSound, label: "Growth & Scaling", page: "/app/Growth&Scaling" },
+const groups = [
+  {
+    items: [
+      { icon: MdOutlineDashboard, label: "Overview", page: "/app/Overview" },
+      { icon: FiSearch, label: "Idea Validation", page: "/app/IdeaValidation" },
+      { icon: GrDocumentText, label: "Business Plan", page: "/app/Businessplan" },
+      { icon: MdOutlineColorLens, label: "Brand & Design", page: "/app/Brand&Design" },
+      { icon: BiLineChart, label: "Financials", page: "/app/Financials" },
+      { icon: RiLayoutLine, label: "Website", page: "/app/Website" },
+      { icon: TbSpeakerphone, label: "Marketing", page: "/app/Marketing" },
+      { icon: RiRocketLine, label: "Launch Plan", page: "/app/LaunchPlan" },
+      { icon: CgLoadbarSound, label: "Growth & Scaling", page: "/app/Growth&Scaling" },
+    ],
+  },
+  {
+    items: [
+      { icon: RiPriceTag3Line, label: "Pricing", page: "/app/Subscription" },
+      { icon: IoSettingsOutline, label: "Settings", page: "/app/setting" },
+    ],
+  },
 ];
 
-const secondary = [
-  { icon: RiPriceTag3Line, label: "Pricing", page: "/app/Subscription" },
-  { icon: IoSettingsOutline, label: "Settings", page: "/app/setting" },
-];
+const PLAN_LABEL = { FREE: "Free plan", PLUS: "Starter plan", STARTER: "Starter plan", PRO: "Pro plan" };
+
+function PlanFooter() {
+  const { user } = useStartup();
+  if (!user) return null;
+  const isFree = user.plan === "FREE";
+  return (
+    <div className="rounded-2xl bg-linear-to-br from-indigo-50 to-purple-50 p-3.5 dark:from-indigo-500/10 dark:to-purple-500/10">
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Current plan</p>
+      <p className="text-sm font-bold text-slate-900 dark:text-white">{PLAN_LABEL[user.plan] ?? user.plan}</p>
+      {isFree && (
+        <Link href="/app/Subscription" className="xb xb--primary xb--sm xb--full mt-3">
+          Upgrade
+        </Link>
+      )}
+    </div>
+  );
+}
 
 function SideNavBar({ setnavOpen, nav }) {
-  const path = usePathname();
-  const expanded = nav === null ? true : nav;
-  const mobileOpen = nav === true;
-
-  function closeOnMobile() {
-    if (window.innerWidth < 1024) setnavOpen(false);
-  }
-
-  function itemClass(active) {
-    return `mx-2 flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
-      expanded ? "" : "lg:justify-center lg:px-0"
-    } ${
-      active
-        ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
-        : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-    }`;
-  }
-
-  function renderLink(item) {
-    const active = path === item.page;
-    const Icon = item.icon;
-    return (
-      <Link
-        key={item.page}
-        href={item.page}
-        title={item.label}
-        onClick={closeOnMobile}
-        className={itemClass(active)}
-      >
-        <Icon className="size-5 shrink-0" />
-        {expanded && <span className="truncate">{item.label}</span>}
-      </Link>
-    );
-  }
-
   return (
-    <aside
-      className={`fixed inset-y-0 left-0 z-50 flex h-screen flex-col border-r border-slate-200 bg-white transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-0 lg:z-30 ${
-        expanded ? "w-64" : "w-[4.5rem]"
-      } ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
-    >
-      <div
-        className={`flex h-16 shrink-0 items-center border-b border-slate-200 dark:border-slate-800 ${
-          expanded ? "justify-between px-4" : "justify-center"
-        }`}
-      >
-        {expanded ? (
-          <>
-            <Link
-              href="/app/Overview"
-              onClick={closeOnMobile}
-              className="bg-linear-to-r from-indigo-500 to-purple-500 bg-clip-text text-2xl font-bold tracking-tight text-transparent"
-            >
-              Xorvia
-            </Link>
-            <button
-              type="button"
-              aria-label="Collapse sidebar"
-              className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-              onClick={() => setnavOpen(false)}
-            >
-              <RiMenuFoldLine className="size-5" />
-            </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            aria-label="Expand sidebar"
-            className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-            onClick={() => setnavOpen(true)}
-          >
-            <RiMenuFold2Line className="size-5" />
-          </button>
-        )}
-      </div>
-
-      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden py-3">
-        {items.map(renderLink)}
-        <div className="mx-4 my-2 h-px shrink-0 bg-slate-200 dark:bg-slate-800" />
-        {secondary.map(renderLink)}
-      </nav>
-    </aside>
+    <AppSidebar
+      nav={nav}
+      setnavOpen={setnavOpen}
+      groups={groups}
+      homeHref="/app/Overview"
+      footer={<PlanFooter />}
+      label="Workspace navigation"
+    />
   );
 }
 

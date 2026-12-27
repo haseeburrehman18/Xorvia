@@ -7,41 +7,43 @@ import { LuCircleDollarSign } from "react-icons/lu";
 import { TbClockHour3 } from "react-icons/tb";
 import Businessplancoststructure from "../../../components/businessplancoststructure";
 import { StartupGate } from "../../../components/StartupProvider";
-import { openPrintable } from "../../../lib/clientActions";
+import { useState } from "react";
 import { toast } from "sonner";
+import { downloadBusinessPlanPdf } from "../../../lib/pdf/download";
+import { formatCurrency } from "../../../lib/format";
+import { useCurrency } from "../../../lib/useCurrency";
 
 function BusinessPlanPage({ plan, name }) {
   const problems = plan?.problems || [];
   const solutions = plan?.solutions || [];
   const revenue = plan?.revenueModel || [];
 
-  function downloadPdf() {
+  const currency = useCurrency();
+  const [exporting, setExporting] = useState(false);
+  async function downloadPdf() {
     if (!plan) {
       toast.error("Generate a business plan before downloading it");
       return;
     }
-    openPrintable(`${name || "Startup"} business plan`, `
-      <p>${plan.executiveSummary || ""}</p>
-      <h2>Problem</h2>
-      <ul>${problems.map((item) => `<li><strong>${item.title}</strong> — ${item.description || ""}</li>`).join("")}</ul>
-      <h2>Solution</h2>
-      <ul>${solutions.map((item) => `<li><strong>${item.title}</strong> — ${item.description || ""}</li>`).join("")}</ul>
-      <h2>Market</h2>
-      <p>TAM ${plan.tam || "—"}: ${plan.tamDescription || ""}</p>
-      <p>SAM ${plan.sam || "—"}: ${plan.samDescription || ""}</p>
-      <h2>Revenue</h2>
-      <ul>${revenue.map((item) => `<li>${item.name}: ${item.percent}% ${item.note || ""}</li>`).join("")}</ul>
-    `);
+    setExporting(true);
+    try {
+      await downloadBusinessPlanPdf({
+        plan,
+        startupName: name || "Startup",
+        money: (value) => formatCurrency(value, "USD", currency),
+      });
+    } catch {
+      toast.error("Could not create the PDF. Please try again.");
+    } finally {
+      setExporting(false);
+    }
   }
-
   return (
     <div className="p-5 min-h-screen">
       <div className="flex items-center justify-end">
-        <button type="button" onClick={downloadPdf} className="flex items-center gap-1.5 py-3 px-6 bg-linear-to-br from-[#4a6cf7] to-[#9d6cff] text-white font-semibold rounded-xl border">
-          <div className="font-bold text-md">
-            <RiDownloadLine />
-          </div>
-          <p className="font-semibold text-nowrap">Download PDF</p>
+        <button type="button" onClick={downloadPdf} disabled={exporting} className="xb xb--primary">
+          {exporting ? <span className="xb-spinner" aria-hidden /> : <RiDownloadLine aria-hidden />}
+          {exporting ? "Preparing PDF…" : "Download PDF"}
         </button>
       </div>
       <Executivesummary summary={plan?.executiveSummary} />
