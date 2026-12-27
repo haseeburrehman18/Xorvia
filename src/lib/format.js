@@ -57,7 +57,7 @@ export function setPreferredCurrency(currency) {
 
 export function formatCurrency(
   value,
-  sourceCurrency = "PKR",
+  sourceCurrency = "USD",
   targetCurrency = getPreferredCurrency(),
 ) {
   const amount = Number(value);
@@ -71,15 +71,36 @@ export function formatCurrency(
   const converted =
     (amount / CURRENCY_RATES_PER_USD[sourceCurrency]) *
     CURRENCY_RATES_PER_USD[targetCurrency];
+  // Whole amounts and anything >= 1,000 read better without cents.
+  const maxDigits = targetCurrency === "PKR" || Math.abs(converted) >= 1000 ? 0 : 2;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: targetCurrency,
-    maximumFractionDigits: targetCurrency === "PKR" ? 0 : 2,
+    minimumFractionDigits: Number.isInteger(converted) ? 0 : maxDigits,
+    maximumFractionDigits: maxDigits,
   }).format(converted);
 }
 
+/** Short form for chart axes and tight spaces, e.g. $1.2K or $3.4M. */
+export function compactCurrency(
+  value,
+  sourceCurrency = "USD",
+  targetCurrency = getPreferredCurrency(),
+) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return "—";
+  const converted =
+    (amount / CURRENCY_RATES_PER_USD[sourceCurrency]) *
+    CURRENCY_RATES_PER_USD[targetCurrency];
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: targetCurrency,
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(converted);
+}
 export function money(value, targetCurrency = getPreferredCurrency()) {
-  return formatCurrency(value, "PKR", targetCurrency);
+  return formatCurrency(value, "USD", targetCurrency);
 }
 
 export function formatFinancialValue(value, targetCurrency = getPreferredCurrency()) {

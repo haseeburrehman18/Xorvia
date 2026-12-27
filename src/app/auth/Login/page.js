@@ -1,15 +1,12 @@
-import React from 'react'
-import LoginPage, { Login } from '../../../components/Login'
-import "@/app/globals.css";
+import { Suspense } from "react";
+import LoginPage from "../../../components/Login";
 
-function page() {
+export const metadata = { title: "Sign in | Xorvia" };
+
+export default function Page() {
   return (
- <div className='bg-gray-100 bg-linear-to-br from-blue-200 via-white to-purple-200   min-h-screen backdrop-blur-4xl'>
-        <div className=''>
-            <LoginPage/>
-        </div>
-    </div>
-      )
+    <Suspense fallback={null}>
+      <LoginPage />
+    </Suspense>
+  );
 }
-
-export default page

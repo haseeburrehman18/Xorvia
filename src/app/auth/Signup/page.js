@@ -1,18 +1,7 @@
-import React from 'react'
-import { Suspense } from 'react'
-import SignupPage from '../../../components/Signup'
+import SignupPage from "../../../components/Signup";
 
+export const metadata = { title: "Create your account | Xorvia" };
 
-function Page() {
-  return (
-    <div className='bg-gray-100 bg-linear-to-br from-blue-200 via-white to-purple-200   min-h-screen backdrop-blur-4xl'>
-        <div className=''>
-            <Suspense fallback={null}>
-                <SignupPage/>
-            </Suspense>
-        </div>
-    </div>
-  )
+export default function Page() {
+  return <SignupPage />;
 }
-
-export default Page

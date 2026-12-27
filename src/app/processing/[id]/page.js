@@ -10,13 +10,16 @@ import {
   PaletteIcon,
   Search,
   Check,
+  AlertTriangle,
+  RotateCw,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import CircularProgress from "../../../components/circularprogress";
 import BackgroundParticles from "../../../components/BackgroundParticles";
 import { useParams, useRouter } from "next/navigation";
-import { generateStartup } from "../../../lib/actions/auth";
+import { generateStartup, retryGenerationModule } from "../../../lib/actions/auth";
+import { api } from "../../../lib/api";
 import { ACTIVE_STARTUP_KEY } from "../../../lib/format";
 
 const SOCKET_URL =
@@ -84,9 +87,6 @@ function getModuleKey(value) {
   return modules.find(({ key }) => key.toLowerCase() === normalized)?.key;
 }
 
-function getEventValue(payload) {
-  return payload?.data || payload?.value || payload;
-}
 
 /* ------------------------------------------------------------------ */
 /* Luxury theme: obsidian + a single champagne-gold accent             */
@@ -182,341 +182,356 @@ const luxuryCss = `
 
 function Page() {
   const { id } = useParams();
-  const [statuses, setStatuses] = useState(initialStatuses);
-  const [results, setResults] = useState({});
-  const [connectionError, setConnectionError] = useState("");
   const startupId = Array.isArray(id) ? id[0] : id;
   const router = useRouter();
+  const [statuses, setStatuses] = useState(initialStatuses);
+  const [reasons, setReasons] = useState({});
+  const [finished, setFinished] = useState(false);
+  const [connectionError, setConnectionError] = useState("");
+  const [retryingAll, setRetryingAll] = useState(false);
+  const [userPlan, setUserPlan] = useState(null);
+  const canRetryGeneration = Boolean(userPlan && userPlan !== "FREE");
+  const started = useRef(false);
+  const redirected = useRef(false);
 
   useEffect(() => {
-    const id = startupId;
-    if (!id) {
-      console.error(
-        "[processing] Cannot start generation: startupId is missing",
+    let active = true;
+    api.get("/user")
+      .then(({ data }) => {
+        if (active) setUserPlan(data?.plan || "FREE");
+      })
+      .catch(() => {
+        if (active) setUserPlan("FREE");
+      });
+    return () => { active = false; };
+  }, []);
+
+  const goToOverview = useCallback(() => {
+    if (redirected.current) return;
+    redirected.current = true;
+    localStorage.setItem(ACTIVE_STARTUP_KEY, startupId);
+    router.push(`/app/Overview?startupId=${startupId}`);
+  }, [router, startupId]);
+
+  // Merge what the server knows about the job into the visible statuses.
+  // "generating" and "retrying" are client-side states and are kept until the
+  // server reports an outcome for that step.
+  const applyJob = useCallback(
+    (job) => {
+      if (!job) return;
+      setStatuses((current) => {
+        const next = { ...current };
+        for (const key of job.completedModules || []) if (key in next) next[key] = "completed";
+        for (const key of job.failedModules || []) if (key in next) next[key] = "failed";
+        return next;
+      });
+      setReasons(job.moduleErrors || {});
+      const done = job.status === "DONE" || job.status === "FAILED";
+      setFinished(done);
+      if (job.status === "DONE" && (job.failedModules || []).length === 0) goToOverview();
+      if (job.status === "FAILED" && job.errorMessage) setConnectionError(job.errorMessage);
+    },
+    [goToOverview],
+  );
+
+  const startGeneration = useCallback(async () => {
+    setConnectionError("");
+    const result = await generateStartup(startupId);
+    if (!result.success) {
+      setConnectionError(
+        Array.isArray(result.message) ? result.message.join(", ") : result.message || "Generation request failed",
       );
-      return undefined;
+      return;
     }
+    applyJob(result.data);
+  }, [startupId, applyJob]);
 
-    console.log("[processing] Connecting socket", {
-      url: SOCKET_URL,
-      startupId: id,
-    });
-
+  useEffect(() => {
+    if (!startupId) return undefined;
     const socket = io(SOCKET_URL, { transports: ["websocket"] });
 
-    const updateModule = (payload, forcedStatus) => {
-      console.log("[processing] module event", payload);
-      const moduleKey = getModuleKey(
-        payload?.module || payload?.moduleName || payload?.name,
-      );
-      if (!moduleKey) return;
-      const status = forcedStatus || payload?.status;
+    socket.on("connect", () => {
+      socket.emit("subscribe-startup", startupId);
+      // Reconnects re-subscribe only; the server also ignores a second start
+      // request while a run is in progress.
+      if (!started.current) {
+        started.current = true;
+        startGeneration();
+      }
+    });
+    socket.on("connect_error", (error) => setConnectionError(error.message));
+    socket.on("module-update", (payload) => {
+      const key = getModuleKey(payload?.module);
+      if (!key) return;
+      if (payload.status === "completed") {
+        setStatuses((current) => ({ ...current, [key]: "completed" }));
+      } else if (payload.status === "retrying") {
+        setStatuses((current) => ({ ...current, [key]: "retrying" }));
+      } else if (payload.status === "failed") {
+        setStatuses((current) => ({ ...current, [key]: "failed" }));
+        if (payload.error) setReasons((current) => ({ ...current, [key]: payload.error }));
+      }
+    });
+    socket.on("generation-failed", (payload) => {
+      setFinished(true);
+      setConnectionError(payload?.error || "Generation stopped unexpectedly.");
+    });
+    socket.on("generation-done", (job) => applyJob(job));
 
-      if (!moduleKey || !status) {
-        console.warn("[processing] Ignored module event", {
-          payload,
-          moduleKey,
-          status,
-        });
+    // Polling covers missed socket events and page reloads mid-run.
+    const poll = setInterval(async () => {
+      try {
+        const { data } = await api.get(`/startup/${startupId}/generation`);
+        applyJob(data);
+      } catch {
+        // The socket remains the primary channel; try again next tick.
+      }
+    }, 4000);
+
+    return () => {
+      clearInterval(poll);
+      socket.disconnect();
+    };
+  }, [startupId, startGeneration, applyJob]);
+
+  const retryModule = useCallback(
+    async (step) => {
+      if (!canRetryGeneration) return;
+      if (!step.slug) return;
+      setStatuses((current) => ({ ...current, [step.key]: "generating" }));
+      setConnectionError("");
+      const result = await retryGenerationModule(startupId, step.key);
+      if (!result.success) {
+        setStatuses((current) => ({ ...current, [step.key]: "failed" }));
+        setReasons((current) => ({
+          ...current,
+          [step.key]: Array.isArray(result.message) ? result.message.join(", ") : result.message,
+        }));
         return;
       }
+      applyJob(result.data?.job);
+    },
+    [startupId, applyJob, canRetryGeneration],
+  );
 
-      setStatuses((current) => ({ ...current, [moduleKey]: status }));
-
-      if (payload) {
-        setResults((current) => ({
-          ...current,
-          [moduleKey]: getEventValue(payload),
-        }));
+  async function retryAllFailed() {
+    if (!canRetryGeneration) return;
+    setRetryingAll(true);
+    // Sequential on purpose: later sections depend on earlier ones.
+    for (const step of modules) {
+      if (step.slug && statuses[step.key] === "failed") {
+        await retryModule(step);
       }
-    };
+    }
+    setRetryingAll(false);
+  }
 
-    socket.on("connect", async () => {
-      console.log("[processing] Socket connected", socket.id);
-      setConnectionError("");
-      socket.emit("subscribe-startup", id);
-      console.log("[processing] Subscribed to startup", id);
-
-      try {
-        const result = await generateStartup(id);
-        if (!result.success) {
-          throw new Error(result.message || "Generation request failed");
-        }
-        console.log("[processing] Generation request accepted", result.data);
-      } catch (error) {
-        console.error("[processing] Generation request failed", error);
-        setConnectionError(error.message);
-      }
-    });
-
-    socket.on("connect_error", (error) => {
-      console.error("[processing] Socket connection failed", error);
-      setConnectionError(error.message);
-    });
-
-    socket.on("disconnect", (reason) =>
-      console.warn("[processing] Socket disconnected", reason),
-    );
-
-    socket.on("module-update", (payload) => updateModule(payload));
-
-    socket.on("generation-failed", (payload) =>
-      updateModule(payload, "failed"),
-    );
-
-    socket.on("generation-done", (payload) => {
-      console.log("Generation done event received:", payload);
-      setResults((current) => ({
-        ...current,
-        generation: getEventValue(payload),
-      }));
-      localStorage.setItem(ACTIVE_STARTUP_KEY, id);
-      setStatuses((current) =>
-        Object.fromEntries(
-          Object.entries(current).map(([key, status]) => [
-            key,
-            key === "website" || status === "failed" ? status : "completed",
-          ]),
-        ),
-      );
-      router.push(`/app/Overview?startupId=${id}`);
-    });
-
-    return () => socket.disconnect();
-  }, [startupId]);
-
-  const trackedModules = modules.filter((module) => module.slug);
-
-  const completedCount = Object.values(statuses).filter(
-    (status) => status === "completed",
-  ).length;
-
+  const trackedModules = modules.filter((step) => step.slug);
+  const completedCount = trackedModules.filter((step) => statuses[step.key] === "completed").length;
+  const failedModules = trackedModules.filter((step) => statuses[step.key] === "failed");
   const counter = Math.round((completedCount / trackedModules.length) * 100);
-
-  const activeStep = Math.min(completedCount, modules.length - 1);
-
+  const activeKey =
+    modules.find((step) => ["generating", "retrying"].includes(statuses[step.key]))?.key ??
+    modules.find((step) => step.slug && statuses[step.key] === "pending")?.key;
+  const activeModule = modules.find((step) => step.key === activeKey);
+  const needsAttention = failedModules.length > 0 && (finished || !activeKey);
+  const statusLine = needsAttention
+    ? `${failedModules.length} section${failedModules.length > 1 ? "s" : ""} need${failedModules.length > 1 ? "" : "s"} another try`
+    : statuses[activeKey] === "retrying"
+      ? `Retrying ${activeModule?.text.toLowerCase()}...`
+      : `${activeModule?.text ?? "Finishing up"}...`;
   const visibleError =
     connectionError ||
-    (!startupId &&
-      "No startup ID was found. Open this page with a startup ID in the URL.");
-
-  const retryModule = async (module) => {
-    console.log("[processing] Retrying module", {
-      startupId,
-      module: module.key,
-    });
-    if (!module.slug) return;
-    setStatuses((current) => ({ ...current, [module.key]: "generating" }));
-
-    try {
-      const result = await generateStartup(startupId, module.slug);
-      if (!result.success) {
-        throw new Error(result.message || "Generation request failed");
-      }
-      console.log("[processing] Module retry accepted", result.data);
-    } catch (error) {
-      console.error("[processing] Module retry failed", error);
-      setStatuses((current) => ({ ...current, [module.key]: "failed" }));
-      setConnectionError(error.message);
-    }
-  };
+    (!startupId && "No startup ID was found. Open this page with a startup ID in the URL.");
 
   return (
     <div className="lux-root w-full min-h-screen relative overflow-hidden bg-linear-to-br from-[#090a0f] via-[#111827] to-[#3d5ee8]">
       <style>{luxuryCss}</style>
-
-      {/* Depth: vignette + soft light pools from the landing-page palette */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(74,108,247,0.14),transparent_70%),radial-gradient(ellipse_55%_45%_at_90%_100%,rgba(157,108,255,0.18),transparent_70%),radial-gradient(ellipse_50%_45%_at_5%_90%,rgba(61,94,232,0.18),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(8,6,32,0.55)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-indigo-300/50 to-transparent" />
-
       <BackgroundParticles />
 
       {/* Stepper */}
-      <div className="relative z-10 mx-auto mt-6 w-fit lg:absolute lg:left-10 lg:top-24 lg:mt-0">
+      <div className="relative z-10 mx-auto mt-6 w-fit max-w-full lg:absolute lg:left-10 lg:top-24 lg:mt-0">
         <div className="rounded-3xl border border-white/10 bg-white/4 px-6 py-6 shadow-[0_24px_70px_rgba(6,3,30,0.45)] backdrop-blur-xl">
-          <div className="flex flex-col">
+          <ol className="flex flex-col">
             {modules.map((item, index) => {
               const status = statuses[item.key];
               const completed = status === "completed";
               const failed = status === "failed";
-              const active =
-                status === "generating" || (!completed && index === activeStep);
-
+              const retrying = status === "retrying";
+              const active = status === "generating" || retrying || (!completed && !failed && item.key === activeKey);
+              const reason = failed ? reasons[item.key] : "";
               return (
-                <div key={item.text} className="flex items-start gap-4">
+                <li key={item.key} className="flex items-start gap-4">
                   <div className="flex flex-col items-center">
                     <div
-                      className={`
-                        h-12 w-12 rounded-full flex items-center justify-center
-                        transition-all duration-700 shrink-0 border
-                        ${
-                          completed
-                            ? "lux-node-done bg-linear-to-br from-emerald-300 to-green-500 text-white border-emerald-200/60"
-                            : failed
-                              ? "bg-linear-to-br from-rose-400 to-red-600 text-white border-red-200/50 shadow-[0_0_30px_rgba(239,68,68,0.55)]"
-                              : active
-                                ? "lux-node-active bg-linear-to-br from-indigo-300 to-indigo-500 text-white border-indigo-100/70"
-                                : "bg-[#1f2a44]/60 text-gray-300/80 border-white/10"
-                        }
-                      `}
+                      className={`h-12 w-12 rounded-full flex items-center justify-center transition-all duration-700 shrink-0 border ${
+                        completed
+                          ? "lux-node-done bg-linear-to-br from-emerald-300 to-green-500 text-white border-emerald-200/60"
+                          : failed
+                            ? "bg-linear-to-br from-rose-400 to-red-600 text-white border-red-200/50 shadow-[0_0_30px_rgba(239,68,68,0.55)]"
+                            : active
+                              ? "lux-node-active bg-linear-to-br from-indigo-300 to-indigo-500 text-white border-indigo-100/70"
+                              : "bg-[#1f2a44]/60 text-gray-300/80 border-white/10"
+                      }`}
                     >
                       <div className="relative h-12 w-12 rounded-full flex items-center justify-center">
-                        <div
-                          className={`transition-all duration-300 [&>svg]:h-5 [&>svg]:w-5 ${
-                            completed
-                              ? "opacity-0 scale-50"
-                              : "opacity-100 scale-100"
-                          }`}
-                        >
-                          {failed ? "!" : item.icon}
+                        <div className={`transition-all duration-300 [&>svg]:h-5 [&>svg]:w-5 ${completed ? "opacity-0 scale-50" : "opacity-100 scale-100"}`}>
+                          {failed ? <AlertTriangle /> : retrying ? <RotateCw className="animate-spin" /> : item.icon}
                         </div>
-
                         <Check
                           size={22}
                           strokeWidth={2.5}
                           className={`absolute text-white transition-all duration-500 ease-out ${
-                            completed
-                              ? "opacity-100 scale-100 rotate-0"
-                              : "opacity-0 scale-50 -rotate-90"
+                            completed ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-50 -rotate-90"
                           }`}
                         />
                       </div>
                     </div>
-
                     {index !== modules.length - 1 && (
                       <div
-                        className={`w-0.5 h-5 rounded-full transition-colors duration-700 ${
-                          completed
-                            ? "bg-linear-to-b from-green-400 to-green-400/30"
-                            : "bg-white/15"
+                        className={`w-0.5 rounded-full transition-colors duration-700 ${reason ? "h-9" : "h-5"} ${
+                          completed ? "bg-linear-to-b from-green-400 to-green-400/30" : "bg-white/15"
                         }`}
                       />
                     )}
                   </div>
-
-                  <div className="h-12 flex items-center">
-                    <h3
-                      className={`lux-serif font-semibold text-xl tracking-wide whitespace-nowrap transition-colors duration-500 ${
-                        completed || active ? "text-white" : "text-gray-500"
-                      }`}
-                    >
-                      {item.text}{" "}
-                      {failed && (
-                        <span className="text-red-300 text-base italic">
-                          (failed)
-                        </span>
-                      )}
-                      {failed && item.slug && (
+                  <div className={`flex min-h-12 flex-col justify-center ${reason ? "pb-2" : ""}`}>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <h3
+                        className={`lux-serif font-semibold text-xl tracking-wide whitespace-nowrap transition-colors duration-500 ${
+                          completed || active || failed ? "text-white" : "text-gray-500"
+                        }`}
+                      >
+                        {item.text}
+                      </h3>
+                      {retrying && <span className="font-sans text-xs italic text-indigo-200">retrying automatically…</span>}
+                      {failed && item.slug && canRetryGeneration && (
                         <button
                           type="button"
                           onClick={() => retryModule(item)}
-                          className="ml-3 rounded-full border border-red-300/30 bg-red-400/15 px-3 py-1 font-sans text-xs font-medium text-red-100 transition-colors hover:bg-red-400/35 cursor-pointer"
+                          disabled={retryingAll}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-red-300/30 bg-red-400/15 px-3 py-1 font-sans text-xs font-semibold text-red-100 transition-colors hover:bg-red-400/35 disabled:opacity-50 cursor-pointer"
                         >
-                          Retry
+                          <RotateCw size={12} aria-hidden /> Retry
                         </button>
                       )}
-                    </h3>
+                      {status === "generating" && <span className="font-sans text-xs italic text-indigo-200">regenerating…</span>}
+                    </div>
+                    {reason && <p className="mt-0.5 max-w-64 font-sans text-xs text-red-200/80">{reason}</p>}
                   </div>
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </div>
       </div>
 
       {/* Centre stage */}
       <div className="relative z-10 flex flex-col justify-center items-center p-4 pt-10">
         <div className="relative flex items-center justify-center w-56 h-56">
-          {/* Background Glow */}
           <div className="lux-glow absolute w-36 h-36 rounded-full bg-indigo-400/30 blur-[50px]"></div>
-
-          {/* Static hairline ring */}
           <div className="absolute w-56 h-56 rounded-full border border-indigo-400/20"></div>
-
-          {/* Rotating comet arc (outer) */}
           <div className="lux-arc absolute w-56 h-56 rounded-full"></div>
-
-          {/* Counter-rotating arc */}
           <div className="lux-arc-rev absolute w-48 h-48 rounded-full"></div>
-
-          {/* Dashed tick ring */}
           <div className="lux-ticks absolute w-52 h-52 rounded-full"></div>
-
-          {/* Inner ring */}
           <div className="absolute w-40 h-40 rounded-full border-2 border-indigo-400 shadow-[0_0_25px_rgba(74,108,247,.5),inset_0_0_30px_rgba(74,108,247,.12)]"></div>
-
-          {/* Orbit 1 */}
           <div className="lux-orbit-a absolute w-56 h-56">
             <div className="lux-diamond absolute -top-1 left-1/2 -translate-x-1/2"></div>
           </div>
-
-          {/* Orbit 2 */}
           <div className="lux-orbit-b absolute w-48 h-48">
             <div className="lux-diamond absolute -bottom-1 left-1/2 -translate-x-1/2 scale-75"></div>
           </div>
-
-          {/* Orbit 3 */}
           <div className="lux-orbit-c absolute w-52 h-52">
             <div className="absolute top-1/2 -right-0.5 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-indigo-200 shadow-[0_0_12px_#4a6cf7]"></div>
           </div>
-
-          {/* Shine */}
           <div className="absolute w-32 h-32 rounded-full overflow-hidden">
             <div className="lux-shine-bar"></div>
           </div>
-
-          {/* Logo */}
           <div className="lux-float relative z-20">
-            <img
-              src="/images/logo.png"
-              alt="logo"
-              className="h-24 object-contain drop-shadow-[0_0_25px_#4a6cf7]"
-            />
+            <img src="/images/logo.png" alt="logo" className="h-24 object-contain drop-shadow-[0_0_25px_#4a6cf7]" />
           </div>
         </div>
 
         <h1 className="lux-serif lux-title-shimmer font-bold text-4xl sm:text-5xl md:text-6xl pt-8 mb-5 tracking-tight text-center">
-          Building Your Business...
+          {needsAttention ? "Almost there" : "Building Your Business..."}
         </h1>
-
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/6 px-5 py-2 backdrop-blur-md">
+        <div
+          className={`inline-flex items-center gap-2.5 rounded-full border px-5 py-2 backdrop-blur-md ${
+            needsAttention ? "border-red-300/30 bg-red-500/10" : "border-white/10 bg-white/6"
+          }`}
+          role="status"
+          aria-live="polite"
+        >
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-300 opacity-70"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-300"></span>
+            {!needsAttention && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-300 opacity-70"></span>}
+            <span className={`relative inline-flex h-2 w-2 rounded-full ${needsAttention ? "bg-red-300" : "bg-indigo-300"}`}></span>
           </span>
-          <p className="text-sm text-gray-200 tracking-wide">
-            {modules[activeStep]?.text}...
-          </p>
+          <p className="text-sm text-gray-200 tracking-wide">{statusLine}</p>
         </div>
 
         <div className="mt-4">
           <CircularProgress percentage={counter} />
         </div>
 
-        {visibleError && (
-          <p className="mt-4 max-w-xl rounded-xl border border-red-300/20 bg-red-500/10 px-4 py-2 text-center text-red-200">
-            {visibleError}
-          </p>
+        {needsAttention && (
+          <div className="mb-2 flex max-w-xl flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-center backdrop-blur-md">
+            <p className="text-sm text-gray-200">
+              {canRetryGeneration
+                ? "We already retried automatically. You can try the failed sections again, or continue and regenerate them later from their pages."
+                : "Some sections need another try. Retry is available on paid plans, or you can continue to your dashboard."}
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {canRetryGeneration && (
+                <button type="button" onClick={retryAllFailed} disabled={retryingAll} className="xb xb--primary">
+                  {retryingAll ? (
+                    <>
+                      <span className="xb-spinner" aria-hidden /> Retrying…
+                    </>
+                  ) : (
+                    <>
+                      <RotateCw size={16} aria-hidden /> Retry failed sections
+                    </>
+                  )}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={goToOverview}
+                className="xb border-white/20 text-white hover:bg-white/10"
+              >
+                Continue to dashboard
+              </button>
+            </div>
+          </div>
         )}
 
-        <div className="flex items-center justify-center gap-4 mt-4">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span
-              key={i}
-              className="lux-dot h-2.5 w-2.5 rounded-full bg-indigo-400"
-              style={{
-                animationDelay: `${i * 0.15}s`,
-              }}
-            />
-          ))}
-        </div>
+        {visibleError && (
+          <div className="mt-4 flex max-w-xl flex-col items-center gap-3 rounded-xl border border-red-300/20 bg-red-500/10 px-4 py-3 text-center text-red-200">
+            <p>{visibleError}</p>
+            {!finished || failedModules.length === 0 ? (
+              <button type="button" onClick={startGeneration} className="xb xb--sm border-red-300/30 text-red-100 hover:bg-red-400/20">
+                Try again
+              </button>
+            ) : null}
+          </div>
+        )}
 
-        <div className="mt-10 flex gap-2 justify-center items-center">
-          <Clock className="text-indigo-400 size-5" />
-          <span className="text-gray-400">This usually takes 2-3 minutes</span>
-        </div>
-
+        {!needsAttention && (
+          <>
+            <div className="flex items-center justify-center gap-4 mt-4">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <span key={i} className="lux-dot h-2.5 w-2.5 rounded-full bg-indigo-400" style={{ animationDelay: `${i * 0.15}s` }} />
+              ))}
+            </div>
+            <div className="mt-10 flex gap-2 justify-center items-center">
+              <Clock className="text-indigo-400 size-5" />
+              <span className="text-gray-400">This usually takes 2-3 minutes</span>
+            </div>
+          </>
+        )}
         <div className="mt-6 mb-8 flex max-w-xl items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/4 px-5 py-3 backdrop-blur-md">
           <p className="text-base">💡</p>
           <p className="lux-serif text-gray-300 text-lg italic">

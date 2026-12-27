@@ -43,10 +43,21 @@ api.interceptors.request.use((config) => {
 
 let refreshInFlight;
 
+function redirectTo(path) {
+  if (typeof window !== 'undefined' && window.location.pathname !== path.split('?')[0]) {
+    window.location.href = path;
+  }
+}
+
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
+    // The backend blocks plan-gated routes until a plan is chosen.
+    if (error.response?.status === 403 && error.response?.data?.code === 'PLAN_REQUIRED') {
+      redirectTo('/auth/ChoosePlan');
+      return Promise.reject(error);
+    }
     if (
       error.response?.status !== 401 ||
       !originalRequest ||
@@ -69,7 +80,8 @@ api.interceptors.response.use(
       typeof window !== "undefined" &&
       !window.location.pathname.startsWith("/auth")
     ) {
-      window.location.href = "/auth/Login";
+      const inactive = /inactive/i.test(String(error.response?.data?.message ?? ''));
+      window.location.href = inactive ? '/auth/Login?error=ACCOUNT_INACTIVE' : '/auth/Login';
     }
 
     return Promise.reject(error);

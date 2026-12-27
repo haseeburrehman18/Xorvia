@@ -116,18 +116,15 @@ function Settingbilling() {
             </div>
           </div>
           <div className="flex flex-wrap gap-3 border-t border-indigo-100/80 p-5 dark:border-indigo-900/60 sm:px-7">
-            <Link
-              href="/app/Subscription"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/20"
-            >
+            <Link href="/app/Subscription" className="xb xb--primary">
               Change plan
-              <ExternalLink size={15} />
+              <ExternalLink size={15} className="xb-arrow" />
             </Link>
             <button
               type="button"
               onClick={openPortal}
               disabled={saving || user?.plan === "FREE"}
-              className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="xb xb--outline"
             >
               {saving ? "Opening..." : "Manage subscription"}
             </button>
@@ -165,19 +162,19 @@ function Settingbilling() {
 
 function InfoCard({ icon: Icon, title, description, action, onClick, disabled }) {
   return (
-    <div className="rounded-3xl border border-slate-200 p-5 dark:border-slate-800">
+    <div className="flex flex-col rounded-3xl border border-slate-200 p-5 dark:border-slate-800">
       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-300">
         <Icon size={19} />
       </div>
       <h3 className="mt-4 font-bold text-slate-950 dark:text-white">{title}</h3>
-      <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
+      <p className="mb-4 mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
         {description}
       </p>
       <button
         type="button"
         onClick={onClick}
         disabled={disabled}
-        className="mt-4 text-sm font-bold text-indigo-700 hover:text-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-indigo-300"
+        className="xb xb--outline xb--sm mt-auto self-start"
       >
         {action}
       </button>
