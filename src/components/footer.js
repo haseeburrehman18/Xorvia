@@ -1,4 +1,5 @@
 import React from 'react'
+import XorviaWordmark from './brand/XorviaWordmark'
 
 function Footer() {
     return (
@@ -7,8 +8,7 @@ function Footer() {
                 <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 max-[480px]:gap-4'>
                     <div>
                         <div className='flex items-center gap-3 mb-3 max-[480px]:mb-2'>
-                            <img className='w-10 h-10 object-contain max-[480px]:w-8 max-[480px]:h-8' src={'/images/logo.png'} alt='logo' />
-                            <h1 className='text-xl font-bold max-[480px]:text-lg'>Xorvia</h1>
+                            <XorviaWordmark size={40} className='text-xl max-[480px]:text-lg' tone='on-dark' />
                         </div>
                         <p className='text-gray-400 text-sm font-medium max-[480px]:text-xs leading-relaxed'>AI-powered platform to build your entire startup from just an idea.</p>
                     </div>

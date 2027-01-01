@@ -1,8 +1,8 @@
 "use client"
-import Image from "next/image"
 import Link from "next/link"
 import { Plus_Jakarta_Sans } from "next/font/google"
 import "./auth.css"
+import XorviaWordmark from "@/components/brand/XorviaWordmark"
 import {
   ChartIcon,
   PaletteIcon,
@@ -92,8 +92,7 @@ export default function AuthShell({
         <section className="xv-left" aria-label="About Xorvia">
           <MountainArt />
           <Link href="/" className="xv-brand" aria-label="Xorvia home">
-            <Image src="/images/logo-mark.png" alt="" width={46} height={43} priority style={{ width: 46, height: "auto" }} />
-            <span className="xv-brand-name">Xorvia</span>
+            <XorviaWordmark size={46} className="xv-brand-name" tone="on-dark" />
           </Link>
           <div className="xv-left-body">
             <h2 className="xv-headline">{headline}</h2>

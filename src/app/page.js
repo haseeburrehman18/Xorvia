@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Sora, Inter, DM_Mono } from 'next/font/google';
+import { useTheme } from 'next-themes';
 import Footer from '../components/footer';
+import XorviaWordmark from '../components/brand/XorviaWordmark';
 import Link from 'next/link';
 
 const sora = Sora({
@@ -34,7 +36,7 @@ const BTN =
 const BTN_FILL =
   'btn-fill border border-transparent text-white bg-[#3d5ee8] shadow-[0_1px_2px_rgba(0,0,0,0.3)] hover:bg-[#4a6cf7] hover:shadow-[0_4px_14px_rgba(74,108,247,0.35)]';
 const BTN_GHOST =
-  'btn-ghost border border-[rgb(var(--ink)/30%)] text-[rgb(var(--ink))] bg-transparent hover:border-[#4a6cf7] hover:bg-[#4a6cf7]/[0.08]';
+  'btn-ghost border border-border text-[rgb(var(--ink))] bg-transparent hover:border-focus hover:bg-[#4a6cf7]/[0.08]';
 const BTN_SM = 'text-[0.85rem] py-[0.6rem] px-[1.3rem]';
 const BTN_LG =
   'text-[0.95rem] py-[0.85rem] px-[1.8rem] max-[480px]:py-[0.75rem] max-[480px]:px-[1.4rem] max-[480px]:text-[0.85rem]';
@@ -46,43 +48,7 @@ const NAV_LINKS = [
   ['#faq', 'FAQ'],
 ];
 
-const THEME_SCRIPT = `
-(function () {
-  var root = document.documentElement;
-  try {
-    var stored = window.localStorage.getItem('xorvia_theme');
-    var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    if (theme === 'light') {
-      root.classList.add('light');
-      root.style.colorScheme = 'light';
-    } else {
-      root.style.colorScheme = 'dark';
-    }
-  } catch (e) {
-    root.style.colorScheme = 'dark';
-  }
-})();
-`;
-
 const GLOBAL_CSS = `
-:root {
-  --bg: 9 10 15;
-  --bg-alt: 14 17 26;
-  --ink: 241 243 248;
-  --label: 148 163 184;
-  --accent-text: 111 137 255;
-  --cta-mid: 22 30 68;
-  --orb-c: 45 55 120;
-}
-html.light {
-  --bg: 255 255 255;
-  --bg-alt: 246 248 251;
-  --ink: 15 23 42;
-  --label: 71 85 105;
-  --accent-text: 52 78 214;
-  --cta-mid: 224 231 252;
-  --orb-c: 190 200 240;
-}
 html {
   scroll-behavior: smooth;
   background: rgb(var(--bg));
@@ -219,7 +185,7 @@ summary:focus-visible,
   transition: transform 0.6s ease;
 }
 .pre-ring {
-  border: 2px solid rgb(var(--ink) / 10%);
+  border: 2px solid var(--border);
   border-top-color: #4a6cf7;
   border-right-color: #9d6cff;
   animation: preSpin 1.1s linear infinite;
@@ -464,7 +430,9 @@ function ThemeIcons() {
 function HeroCanvas({ onReady }) {
   const mountRef = useRef(null);
   const readyRef = useRef(onReady);
-  readyRef.current = onReady;
+  useEffect(() => {
+    readyRef.current = onReady;
+  }, [onReady]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || reduceMotion()) return;
@@ -484,7 +452,7 @@ function HeroCanvas({ onReady }) {
         'Arial';
       try {
         await document.fonts.load(`700 240px ${family}`, 'XORVIA');
-      } catch (e) {}
+      } catch {}
       if (cancelled) return;
 
       const COUNT = window.innerWidth < 768 ? 500 : 800;
@@ -512,9 +480,12 @@ function HeroCanvas({ onReady }) {
       const starts = [];
       const homes = [];
 
-      const cA = new THREE.Color('#4A6CF7');
-      const cB = new THREE.Color('#7A5CFF');
-      const cC = new THREE.Color('#9D6CFF');
+      const readThemeColor = (token, fallback) =>
+        getComputedStyle(document.documentElement).getPropertyValue(token).trim() || fallback;
+      let cA = new THREE.Color(readThemeColor('--particle-a', '#7866ff'));
+      let cB = new THREE.Color(readThemeColor('--particle-b', '#a16df2'));
+      let cC = new THREE.Color(readThemeColor('--particle-c', '#b7aaff'));
+      const mixes = new Float32Array(COUNT);
 
       for (let i = 0; i < COUNT; i++) {
         const sx = (Math.random() - 0.5) * 70;
@@ -529,6 +500,7 @@ function HeroCanvas({ onReady }) {
         homes.push(t);
 
         const mix = (t[0] + 26) / 52;
+        mixes[i] = mix;
         const col =
           mix < 0.5
             ? cA.clone().lerp(cB, mix * 2)
@@ -541,6 +513,24 @@ function HeroCanvas({ onReady }) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const refreshColors = () => {
+        cA = new THREE.Color(readThemeColor('--particle-a', '#7866ff'));
+        cB = new THREE.Color(readThemeColor('--particle-b', '#a16df2'));
+        cC = new THREE.Color(readThemeColor('--particle-c', '#b7aaff'));
+        for (let i = 0; i < COUNT; i++) {
+          const mix = mixes[i];
+          const color =
+            mix < 0.5
+              ? cA.clone().lerp(cB, mix * 2)
+              : cB.clone().lerp(cC, (mix - 0.5) * 2);
+          colors[i * 3] = color.r;
+          colors[i * 3 + 1] = color.g;
+          colors[i * 3 + 2] = color.b;
+        }
+        geo.attributes.color.needsUpdate = true;
+      };
+      const themeObserver = new MutationObserver(refreshColors);
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
       const sprite = (() => {
         const s = document.createElement('canvas');
@@ -622,6 +612,7 @@ function HeroCanvas({ onReady }) {
 
       cleanup = () => {
         io.disconnect();
+        themeObserver.disconnect();
         window.removeEventListener('resize', onResize);
         renderer.dispose();
         geo.dispose();
@@ -661,6 +652,7 @@ function HeroCanvas({ onReady }) {
 }
 
 export default function Page() {
+  const { resolvedTheme, setTheme } = useTheme();
   const [showPre, setShowPre] = useState(true);
   const [preExit, setPreExit] = useState(false);
   const [revealHero, setRevealHero] = useState(false);
@@ -678,13 +670,8 @@ export default function Page() {
   }, []);
 
   const toggleTheme = () => {
-    const root = document.documentElement;
-    const next = root.classList.contains('light') ? 'dark' : 'light';
-    root.classList.toggle('light', next === 'light');
-    root.style.colorScheme = next;
-    try {
-      window.localStorage.setItem('xorvia_theme', next);
-    } catch (e) {}
+    const currentTheme = resolvedTheme ?? (document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    setTheme(currentTheme === 'dark' ? 'light' : 'dark');
   };
 
   useEffect(() => {
@@ -875,7 +862,6 @@ export default function Page() {
     <div
       className={`${sora.variable} ${inter.variable} ${dmMono.variable} f-body font-light`}
     >
-      <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       <style dangerouslySetInnerHTML={{ __html: GLOBAL_CSS }} />
 
       {showPre && (
@@ -891,7 +877,7 @@ export default function Page() {
               <span className="pre-ring absolute inset-0 rounded-full" />
               <span className="pre-glow absolute inset-[18%] rounded-full" />
               <Image
-                src="/images/logo.png"
+                src="/images/logo-mark.png"
                 alt=""
                 width={56}
                 height={56}
@@ -912,7 +898,7 @@ export default function Page() {
       <header
         className={`fixed top-0 left-0 w-full z-[100] flex items-center justify-between transition-all duration-[400ms] ease-[ease] ${
           navScrolled
-            ? 'bg-[rgb(var(--bg)/85%)] backdrop-blur-md border-b border-[rgb(var(--ink)/10%)] py-[0.9rem] px-8 max-[768px]:px-4 max-[480px]:px-3'
+            ? 'bg-[rgb(var(--bg)/85%)] backdrop-blur-md border-b border-border py-[0.9rem] px-8 max-[768px]:px-4 max-[480px]:px-3'
             : 'py-[1.3rem] px-8 max-[768px]:py-3 max-[768px]:px-4 max-[480px]:py-2 max-[480px]:px-3'
         }`}
       >
@@ -920,15 +906,7 @@ export default function Page() {
           href="#top"
           className="flex items-center f-display font-semibold text-[1.4rem] tracking-[-0.01em] text-[rgb(var(--ink))] max-[480px]:text-[1rem] max-[480px]:gap-[0.3rem]"
         >
-          <Image
-            src="/images/logo.png"
-            alt="Xorvia"
-            width={30}
-            height={30}
-            priority
-            className="w-[30px] h-[30px]  object-contain [filter:drop-shadow(0_0_6px_rgba(124,108,255,0.3))] max-[480px]:w-[24px] max-[480px]:h-[24px]"
-          />
-          <span  className='bg-linear-to-r  from-indigo-500 to-purple-500 bg-clip-text text-transparent'>orvia</span>
+          <XorviaWordmark size={30} className="text-[1.4rem] max-[480px]:text-[1rem]" />
         </Link>
         <nav className="flex gap-8 max-[768px]:hidden" aria-label="Primary">
           {NAV_LINKS.map(([href, label]) => (
@@ -946,7 +924,7 @@ export default function Page() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="theme-toggle inline-flex items-center justify-center w-9 h-9 rounded-full border border-[rgb(var(--ink)/12%)] text-[rgb(var(--ink))] bg-transparent cursor-pointer transition-colors duration-300 hover:border-[#4a6cf7] hover:bg-[#4a6cf7]/[0.08]"
+            className="theme-toggle inline-flex items-center justify-center w-9 h-9 rounded-full border border-border text-[rgb(var(--ink))] bg-transparent cursor-pointer transition-colors duration-300 hover:border-focus hover:bg-[#4a6cf7]/[0.08]"
           >
             <ThemeIcons />
           </button>
@@ -1005,7 +983,7 @@ export default function Page() {
           type="button"
           onClick={toggleTheme}
           aria-label="Toggle theme"
-          className="theme-toggle inline-flex items-center gap-[0.6rem] f-body font-semibold text-[0.95rem] text-[rgb(var(--ink)/78%)] bg-transparent border border-[rgb(var(--ink)/12%)] rounded-full py-[0.6rem] px-[1.4rem] cursor-pointer transition-colors duration-300 hover:border-[#4a6cf7] hover:text-[rgb(var(--ink))]"
+          className="theme-toggle inline-flex items-center gap-[0.6rem] f-body font-semibold text-[0.95rem] text-[rgb(var(--ink)/78%)] bg-transparent border border-border rounded-full py-[0.6rem] px-[1.4rem] cursor-pointer transition-colors duration-300 hover:border-focus hover:text-[rgb(var(--ink))]"
         >
           <ThemeIcons />
           <span className="ti-dark">Light mode</span>
@@ -1095,7 +1073,7 @@ export default function Page() {
               },
             ].map((s) => (
               <article
-                className="group p-[2.2rem] border border-[rgb(var(--ink)/8%)] rounded-2xl bg-[rgb(var(--ink)/4%)] transition-[border-color,transform] duration-300 hover:border-[#7c6cff]/40 hover:-translate-y-1 max-[480px]:p-[1.6rem]"
+                className="group p-[2.2rem] border border-border rounded-2xl bg-[rgb(var(--ink)/4%)] transition-[border-color,transform] duration-300 hover:border-focus hover:-translate-y-1 max-[480px]:p-[1.6rem]"
                 data-item
                 key={s.n}
               >
@@ -1135,7 +1113,7 @@ export default function Page() {
           >
             {DELIVERABLES.map((d) => (
               <article
-                className="deliver p-[1.8rem] border border-[rgb(var(--ink)/8%)] rounded-2xl bg-[rgb(var(--ink)/4%)] transition-[border-color,transform] duration-300 hover:border-[#7c6cff]/50 hover:-translate-y-1 max-[480px]:p-[1.4rem]"
+                className="deliver p-[1.8rem] border border-border rounded-2xl bg-[rgb(var(--ink)/4%)] transition-[border-color,transform] duration-300 hover:border-focus hover:-translate-y-1 max-[480px]:p-[1.4rem]"
                 data-item
                 key={d.t}
               >
@@ -1195,7 +1173,7 @@ export default function Page() {
               ['A ROADMAP TO LAUNCH', 'A day-by-day plan with a pre-launch checklist so nothing slips through the cracks.'],
             ].map(([k, v]) => (
               <article
-                className="border border-[rgb(var(--ink)/8%)] rounded-2xl p-8 transition-[border-color] duration-300 hover:border-[#7c6cff]/40 max-[480px]:p-[1.4rem]"
+                className="border border-border rounded-2xl p-8 transition-[border-color] duration-300 hover:border-focus max-[480px]:p-[1.4rem]"
                 data-item
                 key={k}
               >
@@ -1233,8 +1211,8 @@ export default function Page() {
               <article
                 className={`relative flex flex-col p-[2.4rem_2rem] border rounded-2xl max-[480px]:p-[1.8rem_1.4rem] ${
                   p.featured
-                    ? 'border-[#4a6cf7]/60 bg-[#4a6cf7]/[0.06] shadow-[0_12px_40px_rgba(74,108,247,0.14)] max-[900px]:order-[-1]'
-                    : 'border-[rgb(var(--ink)/10%)] bg-[rgb(var(--ink)/4%)]'
+                    ? 'border-focus bg-[#4a6cf7]/[0.06] shadow-[0_12px_40px_rgba(74,108,247,0.14)] max-[900px]:order-[-1]'
+                    : 'border-border bg-[rgb(var(--ink)/4%)]'
                 }`}
                 data-item
                 key={p.name}
@@ -1303,7 +1281,7 @@ export default function Page() {
           >
             {FAQS.map((f) => (
               <details
-                className="faq group border border-[rgb(var(--ink)/8%)] rounded-2xl px-[1.4rem] bg-[rgb(var(--ink)/4%)] transition-[border-color] duration-300 open:border-[#7c6cff]/40 max-[480px]:px-3"
+                className="faq group border border-border rounded-2xl px-[1.4rem] bg-[rgb(var(--ink)/4%)] transition-[border-color] duration-300 open:border-focus max-[480px]:px-3"
                 data-item
                 key={f.q}
               >
