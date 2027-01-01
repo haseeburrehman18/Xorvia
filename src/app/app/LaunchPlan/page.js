@@ -120,8 +120,8 @@ function LaunchPlanPage({ startup }) {
                 value={percent}
                 size={176}
                 stroke={14}
-                color="#a5b4fc"
-                track="rgba(255,255,255,0.14)"
+                color="var(--chart-1)"
+                track="var(--surface-track-hero)"
                 textClass="text-white"
                 label={`${percent}%`}
                 sublabel="launch ready"

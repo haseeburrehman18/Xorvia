@@ -121,20 +121,20 @@ function GrowthPage({ plan }) {
                   <ComposedChart data={chartData} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#9d6cff" />
-                        <stop offset="100%" stopColor="#4a6cf7" />
+                        <stop offset="0%" stopColor="var(--chart-2)" />
+                        <stop offset="100%" stopColor="var(--chart-1)" />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="rgba(148,163,184,0.35)" />
-                    <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 13, fill: "#64748b", fontWeight: 600 }} />
-                    <YAxis yAxisId="revenue" tickLine={false} axisLine={false} width={64} tick={{ fontSize: 12, fill: "#94a3b8" }} tickFormatter={(value) => compactCurrency(value, "USD", currency)} />
-                    <YAxis yAxisId="customers" orientation="right" tickLine={false} axisLine={false} width={48} tick={{ fontSize: 12, fill: "#94a3b8" }} tickFormatter={(value) => Intl.NumberFormat("en-US", { notation: "compact" }).format(value)} />
+                    <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="var(--border-strong)" />
+                    <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 13, fill: "var(--text-secondary)", fontWeight: 600 }} />
+                    <YAxis yAxisId="revenue" tickLine={false} axisLine={false} width={64} tick={{ fontSize: 12, fill: "var(--text-secondary)" }} tickFormatter={(value) => compactCurrency(value, "USD", currency)} />
+                    <YAxis yAxisId="customers" orientation="right" tickLine={false} axisLine={false} width={48} tick={{ fontSize: 12, fill: "var(--text-secondary)" }} tickFormatter={(value) => Intl.NumberFormat("en-US", { notation: "compact" }).format(value)} />
                     <Tooltip
-                      cursor={{ fill: "rgba(74,108,247,0.06)" }}
+                      cursor={{ fill: "var(--brand-muted)" }}
                       content={<ChartTooltip valueFormatter={(value, entry) => (entry.dataKey === "revenue" ? formatCurrency(value, "USD", currency) : Number(value).toLocaleString())} />}
                     />
                     <Bar yAxisId="revenue" dataKey="revenue" name="Revenue" fill="url(#barFill)" radius={[12, 12, 4, 4]} maxBarSize={88} animationDuration={1000} />
-                    <Line yAxisId="customers" type="monotone" dataKey="customers" name="Customers" stroke="#0db7be" strokeWidth={3} dot={{ r: 5, strokeWidth: 3, stroke: "#fff", fill: "#0db7be" }} animationDuration={1200} />
+                    <Line yAxisId="customers" type="monotone" dataKey="customers" name="Customers" stroke="var(--chart-4)" strokeWidth={3} dot={{ r: 5, strokeWidth: 3, stroke: "var(--surface-raised)", fill: "var(--chart-4)" }} animationDuration={1200} />
                   </ComposedChart>
                 </ResponsiveContainer>
               </div>

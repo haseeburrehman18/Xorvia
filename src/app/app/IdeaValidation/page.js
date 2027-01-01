@@ -30,10 +30,10 @@ import {
 } from "../../../components/viz";
 
 const BANDS = [
-  { min: 0, label: "High risk", color: "#e11d48" },
-  { min: 40, label: "Needs work", color: "#f59e0b" },
-  { min: 55, label: "Promising", color: "#4a6cf7" },
-  { min: 75, label: "Strong", color: "#10b981" },
+  { min: 0, label: "High risk", tone: "danger", color: "var(--chart-danger)" },
+  { min: 40, label: "Needs work", tone: "warning", color: "var(--chart-warning)" },
+  { min: 55, label: "Promising", tone: "info", color: "var(--chart-1)" },
+  { min: 75, label: "Strong", tone: "success", color: "var(--chart-success)" },
 ];
 
 function bandFor(score) {
@@ -95,7 +95,7 @@ function IdeaValidationPage({ validation, startupName }) {
                 value={score}
                 size={188}
                 stroke={15}
-                color="#a5b4fc"
+                color="var(--brand-foreground)"
                 track="rgba(255,255,255,0.14)"
                 textClass="text-white"
                 label={hasScore ? <CountUp value={score} /> : "—"}
@@ -106,7 +106,7 @@ function IdeaValidationPage({ validation, startupName }) {
               <div className="mb-5">
                 <div className="mb-2 flex items-center justify-between text-xs font-semibold text-indigo-200">
                   <span>Score scale</span>
-                  <span className="rounded-full px-2.5 py-0.5 text-white" style={{ background: band.color }}>{band.label}</span>
+                  <span className={`score-band score-band-${band.tone} rounded-full px-2.5 py-0.5 text-white`} style={{ background: band.color }}>{band.label}</span>
                 </div>
                 <div className="relative h-3 overflow-hidden rounded-full bg-white/15">
                   <div className="absolute inset-y-0 left-0 flex w-full">

@@ -121,15 +121,15 @@ export default function AdminDashboard() {
                 <AreaChart data={signups} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                   <defs>
                     <linearGradient id="signupFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#4a6cf7" stopOpacity={0.35} />
-                      <stop offset="100%" stopColor="#9d6cff" stopOpacity={0.02} />
+                      <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.35} />
+                      <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="rgba(148,163,184,0.35)" />
-                  <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#94a3b8" }} tickFormatter={(day) => day.slice(5)} interval="preserveStartEnd" minTickGap={28} />
-                  <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={44} tick={{ fontSize: 12, fill: "#94a3b8" }} />
+                  <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="var(--border-strong)" />
+                  <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "var(--text-secondary)" }} tickFormatter={(day) => day.slice(5)} interval="preserveStartEnd" minTickGap={28} />
+                  <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={44} tick={{ fontSize: 12, fill: "var(--text-secondary)" }} />
                   <Tooltip content={<ChartTooltip labelFormatter={(day) => new Date(day).toLocaleDateString("en-US", { month: "long", day: "numeric" })} valueFormatter={(value) => `${value} signup${value === 1 ? "" : "s"}`} />} />
-                  <Area type="monotone" dataKey="count" name="Signups" stroke="#4a6cf7" strokeWidth={3} fill="url(#signupFill)" activeDot={{ r: 6, strokeWidth: 3, stroke: "#fff" }} />
+                  <Area type="monotone" dataKey="count" name="Signups" stroke="var(--chart-1)" strokeWidth={3} fill="url(#signupFill)" activeDot={{ r: 6, strokeWidth: 3, stroke: "var(--surface-raised)" }} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -142,7 +142,7 @@ export default function AdminDashboard() {
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={planData} dataKey="value" nameKey="name" innerRadius={62} outerRadius={92} paddingAngle={3} cornerRadius={6} stroke="none">
-                    {planData.map((entry, index) => <Cell key={entry.name} fill={["#cbd5e1", PALETTE[0], PALETTE[1]][index]} />)}
+                    {planData.map((entry, index) => <Cell key={entry.name} fill={["var(--text-secondary)", PALETTE[0], PALETTE[1]][index]} />)}
                   </Pie>
                   <Tooltip content={<ChartTooltip valueFormatter={(value) => `${value} users`} />} />
                 </PieChart>
@@ -155,7 +155,7 @@ export default function AdminDashboard() {
             <ul className="mt-4 space-y-2.5">
               {planData.map((entry, index) => (
                 <li key={entry.name} className="flex items-center gap-3 text-sm">
-                  <span className="size-3 rounded-full" style={{ background: ["#cbd5e1", PALETTE[0], PALETTE[1]][index] }} />
+                  <span className="size-3 rounded-full" style={{ background: ["var(--text-secondary)", PALETTE[0], PALETTE[1]][index] }} />
                   <span className="flex-1 text-gray-600">{entry.name}</span>
                   <span className="font-bold text-gray-900">{entry.value}</span>
                 </li>
@@ -176,13 +176,13 @@ export default function AdminDashboard() {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={generation.daily} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="rgba(148,163,184,0.35)" />
-                  <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#94a3b8" }} tickFormatter={(day) => day.slice(5)} />
-                  <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={44} tick={{ fontSize: 12, fill: "#94a3b8" }} />
-                  <Tooltip cursor={{ fill: "rgba(74,108,247,0.06)" }} content={<ChartTooltip valueFormatter={(value) => String(value)} />} />
-                  <Bar dataKey="done" name="Completed" stackId="a" fill="#4a6cf7" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="running" name="In progress" stackId="a" fill="#9d6cff" />
-                  <Bar dataKey="failed" name="Failed" stackId="a" fill="#f43f5e" radius={[6, 6, 0, 0]} />
+                  <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="var(--border-strong)" />
+                  <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "var(--text-secondary)" }} tickFormatter={(day) => day.slice(5)} />
+                  <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={44} tick={{ fontSize: 12, fill: "var(--text-secondary)" }} />
+                  <Tooltip cursor={{ fill: "var(--brand-muted)" }} content={<ChartTooltip valueFormatter={(value) => String(value)} />} />
+                  <Bar dataKey="done" name="Completed" stackId="a" fill="var(--chart-1)" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="running" name="In progress" stackId="a" fill="var(--chart-2)" />
+                  <Bar dataKey="failed" name="Failed" stackId="a" fill="var(--status-danger)" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -199,7 +199,7 @@ export default function AdminDashboard() {
                       <span className="font-medium text-gray-700">{MODULE_LABEL[item.module] || item.module}</span>
                       <span className="font-bold text-gray-900">{item.count}</span>
                     </div>
-                    <Meter value={item.count} max={maxFailed} color="linear-gradient(90deg,#f59e0b,#f43f5e)" label={item.module} />
+                    <Meter value={item.count} max={maxFailed} color="linear-gradient(90deg,var(--status-warning),var(--status-danger))" label={item.module} />
                   </li>
                 ))}
               </ul>

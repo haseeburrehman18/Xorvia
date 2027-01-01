@@ -279,29 +279,29 @@ function FinancialDashboard({
                     <AreaChart data={visible} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
                       <defs>
                         <linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#4a6cf7" stopOpacity={0.35} />
-                          <stop offset="100%" stopColor="#9d6cff" stopOpacity={0.02} />
+                          <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.35} />
+                          <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0.02} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="rgba(148,163,184,0.35)" />
-                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#94a3b8" }} tickFormatter={(month) => `M${month}`} interval="preserveStartEnd" minTickGap={24} />
-                      <YAxis tickLine={false} axisLine={false} width={64} tick={{ fontSize: 12, fill: "#94a3b8" }} tickFormatter={(value) => compactCurrency(value, "USD", currency)} />
+                      <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="var(--border-strong)" />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "var(--text-secondary)" }} tickFormatter={(month) => `M${month}`} interval="preserveStartEnd" minTickGap={24} />
+                      <YAxis tickLine={false} axisLine={false} width={64} tick={{ fontSize: 12, fill: "var(--text-secondary)" }} tickFormatter={(value) => compactCurrency(value, "USD", currency)} />
                       <Tooltip
-                        cursor={{ stroke: "#9d6cff", strokeDasharray: "4 4" }}
+                        cursor={{ stroke: "var(--brand-foreground)", strokeDasharray: "4 4" }}
                         content={<ChartTooltip labelFormatter={(month: number) => `Month ${month}`} valueFormatter={(value: number) => formatCurrency(value, "USD", currency)} />}
                       />
                       {fixedTotal > 0 && (
-                        <ReferenceLine y={fixedTotal} stroke="#f59e0b" strokeDasharray="6 4" label={{ value: "Fixed costs", position: "insideBottomRight", fill: "#b45309", fontSize: 11 }} />
+                        <ReferenceLine y={fixedTotal} stroke="var(--status-warning)" strokeDasharray="6 4" label={{ value: "Fixed costs", position: "insideBottomRight", fill: "var(--status-warning)", fontSize: 11 }} />
                       )}
                       {plan.breakEvenMonths <= range && (
-                        <ReferenceLine x={plan.breakEvenMonths} stroke="#10b981" strokeDasharray="4 4" label={{ value: "Break-even", position: "top", fill: "#047857", fontSize: 11 }} />
+                        <ReferenceLine x={plan.breakEvenMonths} stroke="var(--status-success)" strokeDasharray="4 4" label={{ value: "Break-even", position: "top", fill: "var(--status-success)", fontSize: 11 }} />
                       )}
-                      <Area type="monotone" dataKey="value" name="Revenue" stroke="#4a6cf7" strokeWidth={3} fill="url(#revenueFill)" activeDot={{ r: 6, strokeWidth: 3, stroke: "#fff" }} animationDuration={1200} />
+                      <Area type="monotone" dataKey="value" name="Revenue" stroke="var(--chart-1)" strokeWidth={3} fill="url(#revenueFill)" activeDot={{ r: 6, strokeWidth: 3, stroke: "var(--surface-raised)" }} animationDuration={1200} />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-4 text-xs text-gray-500">
-                  <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 rounded bg-[#4a6cf7]" /> Monthly revenue</span>
+                  <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 rounded" style={{ backgroundColor: "var(--chart-1)" }} /> Monthly revenue</span>
                   {fixedTotal > 0 && <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 rounded border-t-2 border-dashed border-amber-500" /> Monthly fixed costs</span>}
                   <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 rounded border-t-2 border-dashed border-emerald-500" /> Break-even month</span>
                 </div>

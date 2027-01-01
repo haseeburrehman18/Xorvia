@@ -45,12 +45,12 @@ function useCountUp(target) {
   return value;
 }
 
-function Ring({ value, size = 112, color = "#4f46e5", label }) {
+function Ring({ value, size = 112, color = "var(--chart-1)", label }) {
   const shown = useCountUp(value ?? 0);
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg viewBox="0 0 36 36" className="-rotate-90">
-        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#eef2ff" strokeWidth="3" />
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--surface-track)" strokeWidth="3" />
         {shown > 0 && <circle cx="18" cy="18" r="15.9" fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" pathLength="100" strokeDasharray={`${shown} 100`} />}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -110,7 +110,7 @@ function Checklist({ storageKey }) {
     setText("");
   }
   return (
-    <section className={CARD}>
+    <section className={CARD} data-launch-checklist>
       <div className="flex justify-between">
         <h2 className="font-bold text-slate-900">Launch checklist</h2>
         <span className="text-sm text-slate-500">{done} of {tasks.length} done</span>
@@ -120,7 +120,7 @@ function Checklist({ storageKey }) {
       </div>
       <ul className="space-y-1">
         {tasks.map((t) => (
-          <li key={t.id} className="group flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-slate-50">
+          <li key={t.id} data-checklist-row className="group flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-slate-50">
             <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-sm">
               <input type="checkbox" checked={t.done} onChange={() => setTasks(tasks.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)))} className="h-4 w-4 accent-emerald-600" />
               <span className={`break-words transition-colors ${t.done ? "text-slate-400 line-through" : "text-slate-700"}`}>{t.text}</span>
@@ -293,7 +293,7 @@ function OverviewPage({ startup, user }) {
             <button type="button" onClick={() => router.push("/app/setting?tab=startup")} className="flex cursor-pointer items-center gap-1 text-xs font-bold text-indigo-600"><RiEditLine /> Edit</button>
           </div>
           <div className="my-3 flex items-center gap-4">
-            <Ring value={score == null ? null : clamp(score)} size={88} color="#0d9488" label="idea score" />
+            <Ring value={score == null ? null : clamp(score)} size={88} color="var(--chart-4)" label="idea score" />
             <div>
               <span className="inline-block rounded-md bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-700">{industryLabel(startup.industry)}</span>
               <p className="mt-1 text-sm text-slate-600">{startup.validationReport?.verdictLabel || "Not validated yet"}</p>

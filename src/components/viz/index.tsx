@@ -5,7 +5,7 @@ import type { ComponentType, ReactNode } from "react";
 type IconType = ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean }>;
 
 /** Chart colours follow the active theme's accessible chart tokens. */
-export const PALETTE = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "#ec4899", "#64748b"];
+export const PALETTE = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--status-danger)", "var(--text-secondary)"];
 
 const noopSubscribe = () => () => {};
 function useReducedMotion() {
@@ -250,7 +250,7 @@ export function ScoreRing({
   label,
   sublabel,
   color = "var(--brand)",
-  track = "var(--border)",
+  track = "var(--surface-track)",
   textClass = "text-gray-900",
 }: {
   value: number;
@@ -275,7 +275,7 @@ export function ScoreRing({
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor={color} />
-            <stop offset="100%" stopColor="#9d6cff" />
+            <stop offset="100%" stopColor="var(--chart-2)" />
           </linearGradient>
         </defs>
         <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke={track} strokeWidth={stroke} />
