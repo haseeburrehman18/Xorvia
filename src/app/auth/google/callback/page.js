@@ -67,7 +67,7 @@ export default function GoogleCallbackPage() {
         </div>
       ) : (
         <div className="xv-success" role="status" aria-live="polite">
-          <span className="xv-spinner" aria-hidden style={{ width: 38, height: 38, borderColor: "#dbe4ff", borderTopColor: "#4a6cf7", borderWidth: 4 }} />
+          <span className="xv-spinner" aria-hidden style={{ width: 38, height: 38, borderColor: "var(--border-strong)", borderTopColor: "var(--border-focus)", borderWidth: 4 }} />
           <h1 className="xv-title">Signing you in…</h1>
           <p className="xv-subtitle">Just a moment while we open your workspace.</p>
         </div>

@@ -23,6 +23,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { api } from '../../lib/api'
 import { ACTIVE_STARTUP_KEY, apiMessage } from '../../lib/format'
+import XorviaWordmark from '@/components/brand/XorviaWordmark'
 
 function page() {
 
@@ -117,12 +118,7 @@ try {
                             href="#top"
                             className="flex items-center gap-[0.4rem] font-[Sora,sans-serif] font-semibold text-[1.4rem] tracking-[-0.01em] text-[rgb(var(--ink))] max-[480px]:text-[1.1rem] max-[480px]:gap-[0.3rem]"
                         >
-                            <img
-                                src={'/images/logo.png'}
-                                alt="Xorvia"
-                                className="w-[32px] h-[30px] object-contain [filter:drop-shadow(0_0_8px_rgba(74,108,247,0.55))] max-[480px]:w-[24px] max-[480px]:h-[24px]"
-                            />
-                            <span className="max-[480px]:hidden"></span>
+                            <XorviaWordmark size={32} className="text-[1.4rem] max-[480px]:text-[1.1rem]" tone="on-dark" />
                         </a>
                     </div>
                     <h1 className='text-3xl text-white font-bold mt-5'>

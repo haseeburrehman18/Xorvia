@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -12,6 +11,7 @@ import { beginCheckout } from "../lib/billing";
 import { chooseFreePlan, setPlanPending } from "../lib/actions/auth";
 import { signOutToHome } from "../lib/clientActions";
 import { resolveDestination } from "../lib/postLogin";
+import XorviaWordmark from "./brand/XorviaWordmark";
 
 const STEPS = ["Account created", "Email verified", "Choose your plan"];
 
@@ -76,10 +76,7 @@ export default function ChoosePlan() {
       <section className="relative overflow-hidden bg-linear-to-br from-[#090a0f] via-[#111827] to-[#3d5ee8] px-5 pb-28 pt-6 text-white sm:px-8">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_90%_100%,rgba(157,108,255,0.35),transparent_70%)]" />
         <div className="relative mx-auto flex max-w-6xl items-center justify-between">
-          <span className="flex items-center gap-3">
-            <Image src="/images/logo-mark.png" alt="" width={40} height={37} priority />
-            <span className="text-2xl font-bold tracking-tight">Xorvia</span>
-          </span>
+          <XorviaWordmark size={40} className="text-2xl" tone="on-dark" />
           <div className="flex items-center gap-3">
             {user?.email && <span className="hidden text-sm text-indigo-200 sm:inline">{user.email}</span>}
             <button

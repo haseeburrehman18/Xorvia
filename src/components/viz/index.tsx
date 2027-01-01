@@ -4,8 +4,8 @@ import type { ComponentType, ReactNode } from "react";
 
 type IconType = ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean }>;
 
-/** Chart colours, in the order series should be assigned. Matches the Xorvia indigo and violet. */
-export const PALETTE = ["#4a6cf7", "#9d6cff", "#0db7be", "#f59e0b", "#ec4899", "#10b981", "#64748b"];
+/** Chart colours follow the active theme's accessible chart tokens. */
+export const PALETTE = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "#ec4899", "#64748b"];
 
 const noopSubscribe = () => () => {};
 function useReducedMotion() {
@@ -233,7 +233,7 @@ export function Meter({
         className="h-full rounded-full"
         style={{
           width: seen || reduced ? `${pct}%` : "0%",
-          background: color || "linear-gradient(90deg,#4a6cf7,#9d6cff)",
+          background: color || "var(--brand-gradient)",
           transition: reduced ? "none" : "width 900ms cubic-bezier(0.16,1,0.3,1)",
         }}
       />
@@ -249,8 +249,8 @@ export function ScoreRing({
   stroke = 14,
   label,
   sublabel,
-  color = "#4a6cf7",
-  track = "rgba(148,163,184,0.25)",
+  color = "var(--brand)",
+  track = "var(--border)",
   textClass = "text-gray-900",
 }: {
   value: number;
@@ -268,7 +268,7 @@ export function ScoreRing({
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const pct = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
-  const gradientId = `ring-${size}-${stroke}-${color.replace("#", "")}`;
+  const gradientId = `ring-${size}-${stroke}-${color.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <div ref={ref} className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>

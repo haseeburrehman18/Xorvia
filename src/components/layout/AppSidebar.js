@@ -1,8 +1,8 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { RiMenuFold2Line, RiMenuFoldLine } from "react-icons/ri";
+import XorviaWordmark from "@/components/brand/XorviaWordmark";
 
 /**
  * Sidebar shared by the workspace and the admin panel.
@@ -50,10 +50,7 @@ export default function AppSidebar({
               onClick={closeOnMobile}
               className="flex min-w-0 items-end justify-end rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
             >
-              <Image src="/images/logo-mark.png" alt="" width={34} height={32} priority className="h-auto w-[34px] shrink-0" />
-              <span className="bg-linear-to-r  from-indigo-500 to-purple-500 bg-clip-text text-2xl font-bold tracking-tight text-transparent">
-                orvia
-              </span>
+              <XorviaWordmark size={34} className="text-2xl" />
               {badge && (
                 <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                   {badge}
@@ -77,19 +74,15 @@ export default function AppSidebar({
             className="group relative flex size-11 items-center justify-center rounded-xl outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-indigo-400 dark:hover:bg-slate-800"
             onClick={() => setnavOpen(true)}
           >
-            <Image
-              src="/images/logo-mark.png"
-              alt=""
-              width={30}
-              height={28}
-              className="h-auto w-[30px] transition-all duration-200 group-hover:scale-50 group-hover:opacity-0 group-focus-visible:scale-50 group-focus-visible:opacity-0"
-            />
+            <span className="transition-all duration-200 group-hover:scale-50 group-hover:opacity-0 group-focus-visible:scale-50 group-focus-visible:opacity-0">
+              <XorviaWordmark size={30} />
+            </span>
             <RiMenuFold2Line className="absolute size-5 scale-50 text-slate-700 opacity-0 transition-all duration-200 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 dark:text-slate-200" />
           </button>
         )}
       </div>
 
-      <nav aria-label={label} className="flex flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden py-3">
+      <nav aria-label={label} className="app-sidebar-nav flex flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden py-3">
         {groups.map((group, groupIndex) => (
           <div key={group.title ?? groupIndex} className="flex flex-col gap-1">
             {groupIndex > 0 && <div className="mx-4 my-2 h-px shrink-0 bg-slate-200 dark:bg-slate-800" />}
